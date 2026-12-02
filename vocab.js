@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-11-27";
-window.VOCABULARY_UPDATED_LESSON = 29;
+window.VOCABULARY_UPDATED_AT = "2026-12-02";
+window.VOCABULARY_UPDATED_LESSON = 32;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -1283,6 +1283,80 @@ addStableWords("Verbi", [
   ["verb-ersetzen", "sostituire", "ersetzen"]
 ], 28);
 
+addStableWords("Lavoro", [
+  ["job-ki-entwickler", "lo sviluppatore di intelligenza artificiale", "der KI-Entwickler", "die KI-Entwickler"],
+  ["job-umweltberater", "il consulente ambientale", "der Umweltberater", "die Umweltberater"],
+  ["job-telemediziner", "lo specialista in telemedicina", "der Telemediziner", "die Telemediziner"],
+  ["job-3d-drucker-spezialist", "lo specialista di stampa 3D", "der 3D-Drucker-Spezialist", "die 3D-Drucker-Spezialisten"],
+  ["job-kassierer", "il cassiere", "der Kassierer", "die Kassierer"],
+  ["job-reisebuero-mitarbeiter", "l'addetto/a di un'agenzia viaggi", "der Reisebüromitarbeiter", "die Reisebüromitarbeiter"],
+  ["job-lkw-fahrer", "l'autista di camion", "der LKW-Fahrer", "die LKW-Fahrer"],
+  ["job-sekretaer", "il segretario", "der Sekretär", "die Sekretäre"],
+  ["job-verkaeufer", "il commesso; il venditore", "der Verkäufer", "die Verkäufer"],
+  ["job-arbeitsmarkt", "il mercato del lavoro", "der Arbeitsmarkt", "die Arbeitsmärkte"],
+  ["job-teamarbeit", "il lavoro di squadra", "die Teamarbeit"],
+  ["job-arbeitsmittel", "lo strumento di lavoro; il materiale da lavoro", "das Arbeitsmittel", "die Arbeitsmittel"],
+  ["job-vier-tage-woche", "la settimana lavorativa di quattro giorni", "die Vier-Tage-Woche", "die Vier-Tage-Wochen"],
+  ["job-flexibilitaet", "la flessibilità", "die Flexibilität"],
+  ["job-digitale-kompetenz", "la competenza digitale", "die digitale Kompetenz"],
+  ["job-handarbeit", "il lavoro manuale; il lavoro artigianale", "die Handarbeit"],
+  ["job-verbesserung", "il miglioramento", "die Verbesserung", "die Verbesserungen"],
+  ["job-dienst", "il servizio", "der Dienst", "die Dienste"]
+], 32);
+
+addStableWords("Concetti e termini", [
+  ["term-behandlung", "il trattamento; la terapia", "die Behandlung", "die Behandlungen"],
+  ["term-denkweise", "il modo di pensare", "die Denkweise", "die Denkweisen"],
+  ["term-gehirn", "il cervello", "das Gehirn", "die Gehirne"],
+  ["term-raumfahrt", "l'astronautica; l'esplorazione spaziale", "die Raumfahrt"],
+  ["term-regierung", "il governo", "die Regierung", "die Regierungen"],
+  ["term-vergangenheit", "il passato", "die Vergangenheit"],
+  ["term-gegenwart", "il presente", "die Gegenwart"]
+], 32);
+
+addStableWords("Tecnologia", [
+  ["term-schreibmaschine", "la macchina da scrivere", "die Schreibmaschine", "die Schreibmaschinen"],
+  ["term-laptop", "il computer portatile", "der Laptop", "die Laptops"],
+  ["term-papier", "la carta", "das Papier"],
+  ["term-stift", "la penna; la matita", "der Stift", "die Stifte"],
+  ["term-werkzeug", "l'attrezzo; lo strumento", "das Werkzeug", "die Werkzeuge"]
+], 32);
+
+addStableWords("Persone", [
+  ["person-grosseltern", "i nonni", "die Großeltern"]
+], 32);
+
+addStableWords("Aggettivi", [
+  ["adj-flexibel", "flessibile", "flexibel"],
+  ["adj-sicher", "sicuro/a", "sicher"],
+  ["adj-digital", "digitale", "digital"],
+  ["adj-koerperlich", "fisico/a; corporeo/a", "körperlich"]
+], 32);
+
+addStableWords("Tempo e natura", [
+  ["time-frueher", "prima; in passato", "früher"]
+], 32);
+
+addStableWords("Verbi", [
+  ["verb-entwickeln", "sviluppare", "entwickeln"],
+  ["verb-schonen", "tutelare; preservare", "schonen"]
+], 32);
+
+addStableWords("Redemittel", [
+  ["phrase-meiner-meinung-nach", "Secondo me, in futuro ... sarà molto importante.", "Meiner Meinung nach wird in Zukunft ... sehr wichtig sein."],
+  ["phrase-denke-glaube-dass", "Penso / credo che ...", "Ich denke / glaube, dass ..."],
+  ["phrase-fuer-mich-ist-klar", "Per me è chiaro che ...", "Für mich ist klar, dass ..."],
+  ["phrase-finde-es-wichtig", "Trovo importante che oggi si possa ...", "Ich finde es wichtig, dass man heute ... kann."],
+  ["phrase-recht-haben", "Hai perfettamente ragione!", "Da hast du völlig recht!"],
+  ["phrase-das-sehe-auch-so", "La penso allo stesso modo.", "Das sehe ich auch so."],
+  ["phrase-das-sehe-anders", "La vedo un po' diversamente.", "Das sehe ich ein bisschen anders."],
+  ["phrase-nicht-sicher-ob", "Non sono sicuro/a se ...", "Ich bin mir nicht sicher, ob ..."],
+  ["phrase-einerseits-andererseits", "Da un lato ..., dall'altro ...", "Einerseits ..., andererseits ..."],
+  ["phrase-frueher-heute", "Prima si faceva ..., ma oggi ...", "Früher hat man ..., aber heute ..."],
+  ["phrase-im-vergleich-zu-frueher", "Rispetto al passato, oggi il lavoro è ...", "Im Vergleich zu früher ist die Arbeit heute ..."],
+  ["phrase-vor-20-jahren", "20 anni fa non c'era ancora nessun/a ...", "Vor 20 Jahren gab es noch kein / keine ..."]
+], 32);
+
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
   word.category = "Verbi";
@@ -1583,4 +1657,8 @@ addGrammarQuestions([
   ["l29-relative-derjenige-rule", "DERJENIGE + PROPOSIZIONE RELATIVA", "In «derjenige, der ...», quali parti si declinano?", "Entrambe: der- segue le desinenze dell'articolo; -jenig- prende la declinazione debole. Il pronome relativo ha caso proprio.", "Le forme dipendono dalla funzione di ogni parte nella rispettiva frase."],
   ["l29-relative-derjenige-example", "ANALIZZA LA RELATIVA", "In «Ich helfe denjenigen, die Hilfe brauchen», quali casi hanno «denjenigen» e «die»?", "denjenigen: Dativ Plural; die: Nominativ Plural", "Denjenigen è il complemento di helfen; die è il soggetto di brauchen. Ogni parte ha il proprio caso."],
   ["l29-relative-wer-derjenige", "RIFORMULA LA RELATIVA", "Riscrivi con «derjenige»: «Wer nicht verliebt ist, kann das nicht verstehen.»", "Derjenige, der nicht verliebt ist, kann das nicht verstehen.", "Derjenige, der ... esprime lo stesso significato di wer ... der: «colui che ...»." ]
+]);
+
+addGrammarQuestions([
+  ["l32-verb-beraten-forms", "FORME DEL VERBO", "Quali sono le forme di «beraten» per er/sie/es al presente, al Präteritum e al Perfekt?", "berät; beriet; hat beraten", "Beraten cambia la vocale al presente (er berät); il Präteritum è beriet e il participio è beraten."]
 ]);

@@ -1,4 +1,4 @@
-const CACHE_NAME = "delearn-shell-v47";
+const CACHE_NAME = "delearn-shell-v48";
 const APP_FILES = [
   "./",
   "./index.html",
