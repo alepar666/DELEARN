@@ -1,5 +1,5 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-02";
+window.VOCABULARY_UPDATED_AT = "2026-12-04";
 window.VOCABULARY_UPDATED_LESSON = 32;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
@@ -117,7 +117,7 @@ addWords("Verbi", [
   ["farsi notare", "auffallen"], ["arrendersi; rinunciare", "aufgeben"], ["appendere", "aufhängen"], ["fermare; trattenere", "aufhalten"],
   ["ricaricare", "aufladen"], ["aprire (un libro)", "aufschlagen"], ["annotare", "aufschreiben"], ["alzarsi", "aufstehen"],
   ["esibirsi; verificarsi", "auftreten"], ["crescere", "aufwachsen"], ["inventarsi", "sich ausdenken"], ["spendere", "ausgeben"],
-  ["uscire", "ausgehen"], ["compensare", "ausgleichen"], ["sopportare", "aushalten"], ["orientarsi; conoscere bene", "sich auskennen"],
+  ["uscire per svago; andare fuori la sera", "ausgehen"], ["compensare", "ausgleichen"], ["sopportare", "aushalten"], ["orientarsi; conoscere bene", "sich auskennen"],
   ["scaricare", "ausladen"], ["prendere in prestito; prestare", "ausleihen"], ["dormire fino a tardi", "ausschlafen"],
   ["avere un certo aspetto", "aussehen"], ["pronunciare", "aussprechen"], ["scendere (da un mezzo)", "aussteigen"],
   ["estinguersi", "aussterben"], ["traslocare; spogliarsi", "ausziehen"], ["cuocere al forno", "backen"], ["considerare", "bedenken"],
@@ -130,10 +130,10 @@ addWords("Verbi", [
   ["andare in disordine; confondersi", "durcheinandergehen"]
 ]);
 addWords("Verbi", [
-  ["apportare; contribuire", "einbringen"], ["venire in mente", "einfallen"], ["inserire (dati)", "eingeben"],
+  ["apportare; contribuire", "einbringen"], ["venire in mente", "einfallen"], ["inserire o digitare dati in un computer o dispositivo", "eingeben"],
   ["arrivare (posta); affrontare un tema", "eingehen"], ["rispettare; attenersi a", "einhalten"], ["invitare", "einladen"],
   ["assumere (una medicina); incassare", "einnehmen"], ["addormentarsi", "einschlafen"], ["intraprendere; colpire", "einschlagen"],
-  ["salire (su un mezzo)", "einsteigen"], ["inserire; registrare", "eintragen"], ["imbucare; inserire", "einwerfen"],
+  ["salire a bordo di un mezzo", "einsteigen"], ["inserire; registrare", "eintragen"], ["imbucare; inserire", "einwerfen"],
   ["trasferirsi", "einziehen"], ["ricevere; accogliere", "empfangen"], ["consigliare", "empfehlen"],
   ["camminare lungo", "entlanggehen"], ["estrarre; dedurre", "entnehmen"], ["decidere", "sich entscheiden für + Akk."],
   ["corrispondere a", "entsprechen"], ["nascere; sorgere", "entstehen"], ["progettare", "entwerfen"],
@@ -146,8 +146,8 @@ addWords("Verbi", [
   ["accadere", "geschehen"], ["vincere", "gewinnen"], ["versare; innaffiare", "gießen"], ["afferrare", "greifen"],
   ["accreditare", "gutschreiben"], ["tenere; fermarsi", "halten"], ["pendere; essere appeso", "hängen"], ["sollevare", "heben"],
   ["tornare a casa", "heimkommen"], ["chiamarsi; significare", "heißen"], ["avvicinarsi", "herankommen"],
-  ["scoprire", "herausfinden"], ["tirare fuori", "herausnehmen"], ["entrare", "hereinkommen"], ["scaricare (un file)", "herunterladen"],
-  ["venire qui", "hierherkommen"], ["salire", "hinaufgehen"], ["entrare", "hineingehen"], ["andare in auto verso", "hinfahren"],
+  ["scoprire", "herausfinden"], ["tirare fuori", "herausnehmen"], ["entrare venendo verso chi parla; venire dentro", "hereinkommen"], ["scaricare (un file)", "herunterladen"],
+  ["venire qui", "hierherkommen"], ["salire a piedi; andare su per le scale", "hinaufgehen"], ["entrare andando all'interno, allontanandosi da chi parla", "hineingehen"], ["andare in auto verso", "hinfahren"],
   ["andare lì", "hingehen"], ["guardare attentamente", "hinsehen"], ["lasciare dietro di sé", "hinterlassen"],
   ["caricare online", "hochladen"], ["tirare su", "hochziehen"]
 ]);
@@ -158,12 +158,12 @@ addWords("Verbi", [
   ["mettersi in cammino; cominciare", "losgehen"], ["mentire", "lügen"], ["mungere", "melken"], ["misurare", "messen"],
   ["portare con sé", "mitbringen"], ["dare una mano", "mithelfen"], ["leggere insieme; seguire la lettura", "mitlesen"],
   ["portare con sé", "mitnehmen"], ["cantare insieme", "mitsingen"], ["piacere", "mögen"], ["riflettere", "nachdenken"],
-  ["cedere", "nachgeben"], ["nominare; chiamare", "nennen"], ["consigliare; indovinare", "raten"], ["uscire", "rausgehen"],
+  ["cedere", "nachgeben"], ["nominare; chiamare", "nennen"], ["consigliare; indovinare", "raten"], ["uscire all'aperto o da una stanza (colloquiale)", "rausgehen"],
   ["cavalcare", "reiten"], ["correre", "rennen"], ["odorare; sentire un odore", "riechen"], ["chiamare", "rufen"],
   ["brillare; sembrare", "scheinen"], ["andare storto", "schiefgehen"], ["sparare; tirare", "schießen"],
   ["colpire; battere", "schlagen"], ["chiudere", "schließen"], ["sciogliersi; fondere", "schmelzen"], ["tagliare", "schneiden"],
   ["tacere", "schweigen"], ["stare seduto", "sitzen"], ["saltare", "springen"], ["svolgersi; avere luogo", "stattfinden"],
-  ["pungere", "stechen"], ["stare in piedi; trovarsi", "stehen"], ["rubare", "stehlen"], ["salire", "steigen"],
+  ["pungere", "stechen"], ["stare in piedi; trovarsi", "stehen"], ["rubare", "stehlen"], ["salire/ascendere in generale; aumentare (prezzo, livello)", "steigen"],
   ["morire", "sterben"], ["puzzare", "stinken"], ["litigare", "streiten"]
 ]);
 addWords("Verbi", [
