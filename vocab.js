@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-04";
-window.VOCABULARY_UPDATED_LESSON = 32;
+window.VOCABULARY_UPDATED_AT = "2026-12-08";
+window.VOCABULARY_UPDATED_LESSON = 35;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -583,7 +583,8 @@ Object.assign(irregularParticipleForms, {
   "auswendig lernen": "auswendig gelernt", "werbung machen": "Werbung gemacht",
   wehtun: "wehgetan", leidtun: "leidgetan", wiederholen: "wiederholt", erschrecken: "erschrocken / erschreckt",
   zusammenbrechen: "zusammengebrochen", zusammentreffen: "zusammengetroffen", erbrechen: "erbrochen", biegen: "gebogen",
-  zurückerhalten: "zurückerhalten", fangen: "gefangen", zerbrechen: "zerbrochen"
+  zurückerhalten: "zurückerhalten", fangen: "gefangen", zerbrechen: "zerbrochen",
+  antworten: "geantwortet", gebären: "geboren", widerstehen: "widerstanden"
 });
 
 const separablePrefixes = [
@@ -1007,7 +1008,7 @@ addStableWords("Verbi", [
   ["verb-sich-beschweren-bei-ueber", "lamentarsi con qualcuno di qualcosa", "sich beschweren bei + Dat. über + Akk."],
   ["verb-erzaehlen-ueber", "parlare di; raccontare qualcosa (argomento)", "erzählen über + Akk."],
   ["verb-erzaehlen-von", "raccontare di; parlare di una persona o di un'esperienza", "erzählen von + Dat."],
-  ["verb-fragen-nach", "chiedere informazioni su; chiedere di", "fragen nach + Dat."]
+  ["verb-fragen-nach", "chiedere a qualcuno; chiedere informazioni su", "fragen + Akk.; fragen nach + Dat."]
 ], 22);
 
 addStableWords("Acquisti", [
@@ -1282,6 +1283,66 @@ addStableWords("Verbi", [
   ["verb-uebersetzen", "tradurre", "übersetzen"],
   ["verb-ersetzen", "sostituire", "ersetzen"]
 ], 28);
+
+addStableWords("Concetti e termini", [
+  ["term-maerchen", "la fiaba", "das Märchen", "die Märchen"],
+  ["term-mitleid", "la compassione; la pietà", "das Mitleid"],
+  ["term-neid", "l'invidia", "der Neid"],
+  ["term-beweis", "la prova", "der Beweis", "die Beweise"],
+  ["term-bissen", "il boccone", "der Bissen", "die Bissen"],
+  ["term-sarg", "la bara", "der Sarg", "die Särge"],
+  ["term-hals", "il collo; la gola", "der Hals", "die Hälse"],
+  ["term-freude", "la gioia", "die Freude"]
+], 35);
+
+addStableWords("Persone", [
+  ["person-koenigin", "la regina", "die Königin", "die Königinnen"],
+  ["person-jaeger", "il cacciatore", "der Jäger", "die Jäger"],
+  ["person-zwerg", "il nano", "der Zwerg", "die Zwerge"],
+  ["person-koenigsohn", "il principe; il figlio del re", "der Königssohn"],
+  ["person-diener", "il servitore", "der Diener", "die Diener"]
+], 35);
+
+addStableWords("Casa", [
+  ["term-spiegel", "lo specchio", "der Spiegel", "die Spiegel"],
+  ["term-schloss", "il castello", "das Schloss", "die Schlösser"]
+], 35);
+
+addStableWords("Animali", [
+  ["animal-wildschwein", "il cinghiale", "das Wildschwein", "die Wildschweine"]
+], 35);
+
+addStableWords("Verbi", [
+  ["verb-antworten", "rispondere", "antworten"],
+  ["verb-betrachten", "osservare; guardare attentamente", "betrachten"],
+  ["verb-befragen", "interrogare; fare domande a qualcuno", "befragen"],
+  ["verb-gebaeren", "dare alla luce; partorire", "gebären"],
+  ["verb-heranwachsen", "crescere; diventare adulti", "heranwachsen"],
+  ["verb-aufwachen", "svegliarsi", "aufwachen"],
+  ["verb-sich-ausruhen", "riposarsi", "sich ausruhen"],
+  ["verb-entdecken", "scoprire", "entdecken"],
+  ["verb-merken", "notare; accorgersi", "merken"],
+  ["verb-klopfen", "bussare; picchiettare", "klopfen"],
+  ["verb-stolpern", "inciampare", "stolpern"],
+  ["verb-widerstehen", "resistere a + dativo", "widerstehen + Dat."],
+  ["verb-vergiften", "avvelenare", "vergiften"],
+  ["verb-sagen", "dire", "sagen"],
+  ["verb-mieten", "affittare; prendere in affitto", "mieten"],
+  ["verb-hinausfuehren", "condurre fuori", "hinausführen"]
+], 35);
+
+addStableWords("Parole utili", [
+  ["word-bevor", "prima che", "bevor"],
+  ["word-nachdem", "dopo che", "nachdem"],
+  ["word-waehrend", "mentre; durante + genitivo", "während"],
+  ["word-vorher", "prima; in precedenza", "vorher"],
+  ["word-nachher", "dopo; in seguito", "nachher"],
+  ["word-zunaechst", "dapprima; innanzitutto", "zunächst"],
+  ["word-anstatt", "invece di + genitivo", "statt / anstatt + Gen."],
+  ["word-ohne", "senza + accusativo", "ohne + Akk."],
+  ["phrase-entfernt-sein", "essere distante", "entfernt sein"],
+  ["phrase-wie-weit", "quanto dista?; a che distanza?", "Wie weit?"]
+], 35);
 
 addStableWords("Lavoro", [
   ["job-ki-entwickler", "lo sviluppatore di intelligenza artificiale", "der KI-Entwickler", "die KI-Entwickler"],
@@ -1661,4 +1722,24 @@ addGrammarQuestions([
 
 addGrammarQuestions([
   ["l32-verb-beraten-forms", "FORME DEL VERBO", "Quali sono le forme di «beraten» per er/sie/es al presente, al Präteritum e al Perfekt?", "berät; beriet; hat beraten", "Beraten cambia la vocale al presente (er berät); il Präteritum è beriet e il participio è beraten."]
+]);
+
+addGrammarQuestions([
+  ["l35-prateritum-weak-rule", "PRÄTERITUM · VERBI DEBOLI", "Come si forma di norma il Präteritum dei verbi deboli?", "Radice dell'infinito + -te + desinenza personale.", "Esempi: kaufen → kaufte; arbeiten → arbeitete. Dopo alcune radici si inserisce una e per facilitare la pronuncia."],
+  ["l35-prateritum-weak-endings", "PRÄTERITUM · DESINENZE", "Quali sono le desinenze dei verbi deboli al Präteritum, nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie?", "-te; -test; -te; -ten; -tet; -ten", "Per esempio: ich mietete, du mietetest, er mietete, wir mieteten, ihr mietetet, sie mieteten."],
+  ["l35-prateritum-strong-rule", "PRÄTERITUM · VERBI FORTI", "Come si forma di norma il Präteritum dei verbi forti?", "La radice cambia, spesso la vocale; non si aggiunge -te.", "Esempi: gehen → ging; fahren → fuhr. Le forme vanno imparate con il verbo."],
+  ["l35-prateritum-mixed-rule", "PRÄTERITUM · VERBI MISTI", "Come si forma il Präteritum dei verbi misti?", "La radice cambia e si aggiunge la desinenza regolare -te.", "Esempi della lezione: bringen → brachte; denken → dachte; kennen → kannte."],
+  ["l35-prateritum-sein", "PRÄTERITUM · SEIN", "Quali sono le forme di sein al Präteritum per ich, du, er/sie/es/man, wir, ihr, sie/Sie?", "war; warst; war; waren; wart; waren", "Sein è irregolare; le forme non seguono il modello dei verbi deboli."],
+  ["l35-prateritum-haben", "PRÄTERITUM · HABEN", "Quali sono le forme di haben al Präteritum per ich, du, er/sie/es/man, wir, ihr, sie/Sie?", "hatte; hattest; hatte; hatten; hattet; hatten", "Haben usa le desinenze regolari del Präteritum debole."],
+  ["l35-prateritum-strong-examples", "COMPLETA AL PRÄTERITUM", "gehen, fahren, sehen e anfangen: quali sono le forme al Präteritum?", "ging; fuhr; sah; fing an", "Anfangen è separabile: nella frase principale il prefisso an va in fondo, come in «Der Kurs fing um 8 Uhr an»."],
+  ["l35-prateritum-note-forms", "COMPLETA AL PRÄTERITUM", "Quali forme del Präteritum corrispondono a eintreten, verbringen e mieten?", "trat ein; verbrachte(n); mietete(n)", "Eintreten è separabile; verbringen è misto/irregolare; mieten è debole."],
+  ["l35-prateritum-story-strong", "COMPLETA AL PRÄTERITUM", "gebären, heranwachsen, aufwachen, schlafen e widerstehen: quali forme hanno al Präteritum?", "gebar; wuchs heran; wachte auf; schlief; widerstand", "I prefissi separabili restano in fondo: wuchs heran, wachte auf."],
+  ["l35-prateritum-story-weak", "COMPLETA AL PRÄTERITUM", "antworten, betrachten, befragen, klopfen e stolpern: quali forme hanno al Präteritum?", "antwortete; betrachtete; befragte; klopfte; stolperte", "Sono forme deboli: si aggiunge -te, con una e d'appoggio quando serve."],
+  ["l35-bevor-vor", "ESPRIMERE ANTERIORITÀ", "Qual è la differenza tra bevor e vor + Dativ?", "Bevor introduce una subordinata con il verbo in fondo; vor + Dativ precede un nome.", "«Bevor ich zu Mittag esse, ...»; «Vor dem Mittagessen ...»."],
+  ["l35-nachdem-nach", "ESPRIMERE POSTERIORITÀ", "Qual è la differenza tra nachdem e nach + Dativ?", "Nachdem introduce una subordinata con il verbo in fondo; nach + Dativ precede un nome.", "«Nachdem ich gelernt habe, gehe ich aus»; «Nach dem Lernen gehe ich aus»."],
+  ["l35-waehrend-conj-prep", "WÄHREND · CONGIUNZIONE O PREPOSIZIONE", "Come si distingue während usato come congiunzione da während usato come preposizione?", "Congiunzione: significa «mentre» e manda il verbo in fondo. Preposizione: significa «durante» e regge il Genitiv.", "«Während ich lerne, höre ich Musik»; «Während des Lernens höre ich Musik»."],
+  ["l35-temporal-adverbs-order", "ORDINE DELLE PAROLE", "Dopo un avverbio iniziale come vorher, nachher, dann o zunächst, dove va il verbo coniugato?", "Subito dopo l'avverbio, in seconda posizione.", "«Vorher lerne ich Deutsch, nachher gehe ich aus.»"],
+  ["l35-preposition-cases", "PREPOSIZIONI E CASI", "Quali casi reggono statt/anstatt, ohne e trotz?", "statt/anstatt + Genitiv; ohne + Akkusativ; trotz + Genitiv", "Per esempio: «anstatt eines Autos», «ohne Regenschirm», «trotz des Regens»."],
+  ["l35-n-deklination-rule", "N-DEKLINATION", "Che cosa succede ai sostantivi maschili della N-Deklination?", "Prendono -(e)n in tutti i casi tranne il nominativo singolare; il plurale prende -(e)n.", "Esempio: der Student, den Studenten, dem Studenten, des Studenten; plurale die Studenten."],
+  ["l35-fragen-cases", "FRAGEN · CASI", "Quale caso si usa in fragen + persona e quale in fragen nach + informazione?", "Persona: Akkusativ; fragen nach + cosa: Dativ.", "«Ich frage den Lehrer»; «Ich frage nach dem Weg»." ]
 ]);
