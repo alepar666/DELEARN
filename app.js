@@ -524,17 +524,18 @@
     $("#card-category").textContent = word.category.toUpperCase();
     $("#card-counter").textContent = `${session.position + 1} / ${session.queue.length} nel ripasso`;
     $("#card-front-direction").textContent = isParticiple
-      ? "QUAL È IL PARTICIPIO PASSATO DI?"
+      ? "PRÄTERITUM + PERFEKT (ER/SIE/ES)?"
       : isGrammar ? word.grammarInstruction : "COME SI DICE IN TEDESCO?";
     $("#card-question-word").textContent = isParticiple ? word.participlePrompt : isGrammar ? word.grammarPrompt : word.it;
     $("#card-question-word").classList.toggle("grammar-question", isGrammar);
     $("#card-hint").textContent = isParticiple
-      ? "Pensa alla forma, poi tocca la scheda"
+      ? "Ricorda entrambe le forme, poi tocca la scheda"
       : "Pensa alla risposta, poi tocca la scheda";
     $("#card-back-direction").textContent = isParticiple
-      ? "PARTICIPIO PASSATO"
+      ? "PRÄTERITUM · PERFEKT (ER/SIE/ES)"
       : isGrammar ? "RISPOSTA" : "IN TEDESCO";
-    $("#card-german").textContent = isParticiple ? word.participle : isGrammar ? word.grammarAnswer : word.de;
+    $("#card-german").textContent = isParticiple ? word.combinedPastForms : isGrammar ? word.grammarAnswer : word.de;
+    $("#card-german").classList.toggle("verb-forms", isParticiple);
     $("#card-extra").textContent = isGrammar
       ? word.grammarExplanation
       : isParticiple ? `Significato: ${word.it}`
@@ -543,10 +544,10 @@
     $("#card-face").hidden = false;
     $("#card-back").hidden = true;
     $("#flashcard").setAttribute("aria-label", isParticiple
-      ? `Mostra il participio passato di ${word.participlePrompt}`
+      ? `Mostra Präteritum e Perfekt di ${word.participlePrompt}`
       : isGrammar ? `Rispondi alla domanda di grammatica: ${word.grammarPrompt}` : `Mostra la traduzione di: ${word.it}`);
     $("#card-back").setAttribute("aria-label", isParticiple
-      ? `Participio passato: ${word.participle}`
+      ? `Präteritum: ${word.prateritum}. Perfekt: ${word.perfekt}`
       : isGrammar ? `Risposta: ${word.grammarAnswer}` : `Traduzione: ${word.de}`);
     $("#flashcard").focus({ preventScroll: true });
   }
@@ -559,7 +560,9 @@
     $("#answer-prompt").hidden = false;
     const item = session.queue[session.position];
     const word = VOCABULARY.find((entry) => entry.id === item.id);
-    $("#flashcard").setAttribute("aria-label", word?.grammarQuestion ? "Risposta grammaticale mostrata" : "Traduzione mostrata");
+    $("#flashcard").setAttribute("aria-label", item.aspect === "participle"
+      ? "Präteritum e Perfekt mostrati"
+      : word?.grammarQuestion ? "Risposta grammaticale mostrata" : "Traduzione mostrata");
     $("#yes-button").focus({ preventScroll: true });
   }
 

@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-08";
-window.VOCABULARY_UPDATED_LESSON = 35;
+window.VOCABULARY_UPDATED_AT = "2026-12-10";
+window.VOCABULARY_UPDATED_LESSON = 37;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -584,11 +584,12 @@ Object.assign(irregularParticipleForms, {
   wehtun: "wehgetan", leidtun: "leidgetan", wiederholen: "wiederholt", erschrecken: "erschrocken / erschreckt",
   zusammenbrechen: "zusammengebrochen", zusammentreffen: "zusammengetroffen", erbrechen: "erbrochen", biegen: "gebogen",
   zurückerhalten: "zurückerhalten", fangen: "gefangen", zerbrechen: "zerbrochen",
-  antworten: "geantwortet", gebären: "geboren", widerstehen: "widerstanden"
+  antworten: "geantwortet", gebären: "geboren", widerstehen: "widerstanden",
+  betreffen: "betroffen", besprechen: "besprochen", leiden: "gelitten", verlassen: "verlassen"
 });
 
 const separablePrefixes = [
-  "durcheinander", "auseinander", "herein", "heraus", "heran", "hierher", "hinauf", "hinein",
+  "durcheinander", "auseinander", "herein", "heraus", "herum", "heran", "hierher", "hinauf", "hinein",
   "entlang", "vorbei", "zurück", "zusammen", "weiter", "wohl", "hoch", "heim", "los", "mit", "nach",
   "weg", "hinzu", "hin", "her", "ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "raus",
   "rein", "um", "vor", "zu", "wieder"
@@ -625,6 +626,146 @@ function makeParticiple(verb) {
   }
   const hasInseparablePrefix = inseparablePrefixes.some((candidate) => verb.startsWith(candidate));
   return `${hasInseparablePrefix ? "" : "ge"}${weakParticiple(verb)}`;
+}
+
+// Forme alla terza persona singolare, utili per confrontare Präteritum e Perfekt.
+// I prefissi separabili vengono spostati in fondo alla forma coniugata.
+const irregularPrateritumPairs = `
+backen|backte bedenken|bedachte begeben|begab beginnen|begann behalten|behielt bekommen|bekam benehmen|benahm beraten|beriet beschreiben|beschrieb besitzen|besaß bestehen|bestand betragen|betrug betreiben|betrieb betreffen|betraf betrügen|betrog beweisen|bewies bewerben|bewarb beziehen|bezog bieten|bot binden|band bitten|bat bleiben|blieb brechen|brach brennen|brannte bringen|brachte
+denken|dachte empfangen|empfing empfehlen|empfahl entscheiden|entschied entsprechen|entsprach entstehen|entstand entwerfen|entwarf erfahren|erfuhr erfinden|erfand erhalten|erhielt erkennen|erkannte erraten|erriet erscheinen|erschien erschießen|erschoss erschließen|erschloss essen|aß fahren|fuhr fallen|fiel finden|fand fliegen|flog fliehen|floh fressen|fraß geben|gab gefallen|gefiel gehen|ging gelingen|gelang gelten|galt genießen|genoss geraten|geriet geschehen|geschah gewinnen|gewann gießen|goss greifen|griff halten|hielt heben|hob heißen|hieß helfen|half
+fangen|fing gebären|gebar graben|grub hängen|hing haben|hatte hauen|haute kennen|kannte klingen|klang kommen|kam laden|lud lassen|ließ laufen|lief leiden|litt leihen|lieh lesen|las liegen|lag lügen|log melken|melkte messen|maß mögen|mochte nehmen|nahm nennen|nannte raten|riet reiten|ritt rennen|rannte riechen|roch rufen|rief scheinen|schien schießen|schoss schlagen|schlug schließen|schloss schmelzen|schmolz schneiden|schnitt schreiben|schrieb schweigen|schwieg schwimmen|schwamm sehen|sah sein|war singen|sang sinken|sank sitzen|saß sprechen|sprach springen|sprang stechen|stach stehen|stand stehlen|stahl steigen|stieg sterben|starb stinken|stank streiten|stritt
+tragen|trug treffen|traf trinken|trank tun|tat verderben|verdarb vergessen|vergaß vergleichen|verglich verlieren|verlor vermeiden|vermied verzeihen|verzieh wachsen|wuchs waschen|wusch weichen|wich werden|wurde werfen|warf wiegen|wog wissen|wusste wenden|wandte werben|warb widersprechen|widersprach winden|wand wiederholen|wiederholte ziehen|zog zerreißen|zerriss zwingen|zwang
+aufhängen|hängte_auf beteiligen|beteiligte teilnehmen|nahm_teil verabschieden|verabschiedete verabreden|verabredete
+fernsehen|sah_fern gutschreiben|schrieb_gut klarkommen|kam_klar schiefgehen|ging_schief stattfinden|fand_statt
+leidtun|tat_leid wehtun|tat_weh hinterlassen|hinterließ streichen|strich
+schlafen|schlief schieben|schob schwinden|schwand weisen|wies
+`.trim();
+const irregularPrateritumForms = Object.fromEntries(
+  irregularPrateritumPairs.split(/\s+/).map((pair) => pair.split("|"))
+);
+
+const prateritumSeparablePrefixes = [
+  "durcheinander", "auseinander", "herein", "heraus", "herum", "heran", "hierher", "hinauf", "hinein",
+  "entlang", "vorbei", "zurück", "zusammen", "weiter", "wohl", "hoch", "heim", "los", "mit", "nach",
+  "weg", "hinzu", "dran", "fern", "gut", "klar", "schief", "hin", "her", "ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "raus",
+  "rein", "um", "vor", "zu", "wieder"
+];
+const prateritumInseparablePrefixes = ["be", "emp", "ent", "er", "ge", "miss", "ver", "zer", "über", "unter", "wider"];
+
+function weakPrateritum(verb) {
+  let stem = verb.endsWith("eln") || verb.endsWith("ern") ? verb.slice(0, -1) : verb.slice(0, -2);
+  const needsE = /(?:[dt]|gn|fn|chn|tm|dn|kn)$/.test(stem);
+  return `${stem}${needsE ? "e" : ""}te`;
+}
+
+function makePrateritumParts(verb) {
+  if (irregularPrateritumForms[verb]) {
+    const [finite, particle = ""] = irregularPrateritumForms[verb].split("_");
+    return { finite, particle };
+  }
+
+  const separablePrefix = prateritumSeparablePrefixes
+    .find((candidate) => verb.startsWith(candidate) && verb.length > candidate.length + 2);
+  if (separablePrefix) {
+    const root = verb.slice(separablePrefix.length);
+    const rootParts = makePrateritumParts(root);
+    return { finite: `${rootParts.finite}${rootParts.particle ? ` ${rootParts.particle}` : ""}`, particle: separablePrefix };
+  }
+
+  const inseparablePrefix = prateritumInseparablePrefixes
+    .find((candidate) => verb.startsWith(candidate) && verb.length > candidate.length + 2);
+  if (inseparablePrefix) {
+    const root = verb.slice(inseparablePrefix.length);
+    const rootParts = makePrateritumParts(root);
+    return { finite: `${inseparablePrefix}${rootParts.finite}${rootParts.particle ? ` ${rootParts.particle}` : ""}`, particle: "" };
+  }
+
+  return { finite: irregularPrateritumForms[verb] || weakPrateritum(verb), particle: "" };
+}
+
+function cleanVerbTarget(target) {
+  return target.split(";")[0]
+    .replace(/\s+(?:an|auf|aus|bei|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)\s*\+\s*(?:akk\.|dat\.|gen\.)[\s\S]*$/i, "")
+    .replace(/\s*\+\s*(?:akk\.|dat\.|gen\.)[\s\S]*$/i, "")
+    .trim();
+}
+
+const fixedVerbForms = {
+  "spazieren gehen": { prateritum: "ging spazieren", auxiliary: "sein" },
+  "auswendig lernen": { prateritum: "lernte auswendig", auxiliary: "haben" },
+  "werbung machen": { prateritum: "machte Werbung", auxiliary: "haben" },
+  "ernst nehmen": { prateritum: "nahm ernst", auxiliary: "haben", participle: "ernst genommen" },
+  "tipps geben": { prateritum: "gab Tipps", auxiliary: "haben", participle: "Tipps gegeben" },
+  "erfahrungen sammeln": { prateritum: "sammelte Erfahrungen", auxiliary: "haben", participle: "Erfahrungen gesammelt" },
+  "die aufgaben aufteilen": { prateritum: "teilte die Aufgaben auf", auxiliary: "haben", participle: "die Aufgaben aufgeteilt" },
+  "sich handeln": { prateritum: "es handelte sich darum", auxiliary: "haben", perfekt: "es hat sich darum gehandelt" },
+  "es geht": { prateritum: "es ging darum", auxiliary: "sein", participle: "darum gegangen" },
+  "zufrieden sein": { prateritum: "war zufrieden", auxiliary: "sein", participle: "zufrieden gewesen" }
+};
+
+const seinPerfektVerbs = new Set(`
+abfahren abfliegen ankommen auffallen aufgehen aufstehen aufwachen aufwachsen auftreten ausgehen aussteigen aussterben
+bleiben drankommen einfallen eingehen einschlafen einsteigen einziehen entlanggehen entstehen eintreten erscheinen fallen fahren fliegen fliehen
+gelingen geschehen gehen heimkommen herankommen hereinkommen hierherkommen hinaufgehen hineingehen hinfahren hingehen klarkommen kommen laufen
+losfahren losgehen passieren rausgehen reisen schiefgehen schwimmen sein springen steigen sterben stolpern verschwinden wachsen wandern wegfahren weggehen
+werden zurückgehen zurückkommen zufallen folgen vergehen umziehen reiten zusammenbrechen zusammentreffen zusammenziehen auswandern einwandern
+`.trim().split(/\s+/).filter((verb) => !verb.endsWith("?")));
+
+function verbAuxiliary(verb, reflexive, fixed) {
+  if (fixed?.auxiliary) return fixed.auxiliary;
+  if (reflexive) return "haben";
+  if (verb === "sein" || verb === "werden") return "sein";
+  if (verb === "stattfinden" || verb === "anstehen" || verb === "zunehmen") return "haben";
+  if (seinPerfektVerbs.has(verb)) return "sein";
+  const prefix = prateritumSeparablePrefixes.find((candidate) => verb.startsWith(candidate) && verb.length > candidate.length + 2);
+  const root = prefix ? verb.slice(prefix.length) : "";
+  if (root && seinPerfektVerbs.has(root)) return "sein";
+  return "haben";
+}
+
+function makeVerbForms(word) {
+  const target = cleanVerbTarget(word.de);
+  const normalizedTarget = target.toLocaleLowerCase("de");
+  const fixed = fixedVerbForms[normalizedTarget] || fixedVerbForms[word.participlePrompt?.toLocaleLowerCase("de")];
+  const verb = verbInfinitive(target);
+  if (normalizedTarget === "ausziehen") {
+    return {
+      prateritum: "zog aus (traslocare) / zog sich aus (spogliarsi)",
+      perfekt: "ist ausgezogen (traslocare) / hat sich ausgezogen (spogliarsi)"
+    };
+  }
+  if (normalizedTarget === "schmelzen") {
+    return {
+      prateritum: "schmolz (sciogliersi) / schmolz (fondere)",
+      perfekt: "ist geschmolzen (sciogliersi) / hat geschmolzen (fondere)"
+    };
+  }
+  if (normalizedTarget === "erschrecken") {
+    return {
+      prateritum: "erschrak (spaventarsi) / erschreckte (spaventare)",
+      perfekt: "ist erschrocken (spaventarsi) / hat erschreckt (spaventare)"
+    };
+  }
+  if (fixed) {
+    const participle = fixed.participle || word.participle;
+    return {
+      prateritum: fixed.prateritum,
+      perfekt: fixed.perfekt || `${fixed.auxiliary === "sein" ? "ist" : "hat"} ${participle}`
+    };
+  }
+
+  const tokens = target.match(/[a-zäöüß]+/gi) || [];
+  const verbIndex = tokens.map((token) => token.toLocaleLowerCase("de")).lastIndexOf(verb);
+  const beforeVerb = verbIndex >= 0 ? tokens.slice(0, verbIndex) : [];
+  const reflexive = beforeVerb.some((token) => token.toLocaleLowerCase("de") === "sich");
+  const complements = beforeVerb.filter((token) => token.toLocaleLowerCase("de") !== "sich").join(" ");
+  const parts = makePrateritumParts(verb);
+  const auxiliary = verbAuxiliary(verb, reflexive);
+  const reflexivePart = reflexive ? `sich${complements ? ` ${complements}` : ""}` : complements;
+  const prateritum = [parts.finite, reflexivePart, parts.particle].filter(Boolean).join(" ");
+  const participle = word.participle;
+  const perfekt = [auxiliary === "sein" ? "ist" : "hat", reflexivePart, participle].filter(Boolean).join(" ");
+  return { prateritum, perfekt };
 }
 
 const addStableWords = (category, rows, lesson = 16) => {
@@ -1418,6 +1559,97 @@ addStableWords("Redemittel", [
   ["phrase-vor-20-jahren", "20 anni fa non c'era ancora nessun/a ...", "Vor 20 Jahren gab es noch kein / keine ..."]
 ], 32);
 
+addStableWords("Concetti e termini", [
+  ["term-klischee", "lo stereotipo", "das Klischee", "die Klischees"],
+  ["term-vorurteil", "il pregiudizio", "das Vorurteil", "die Vorurteile"],
+  ["term-nationalitaet", "la nazionalità", "die Nationalität", "die Nationalitäten"],
+  ["term-erwartung", "l'aspettativa", "die Erwartung", "die Erwartungen"],
+  ["term-diskriminierung", "la discriminazione", "die Diskriminierung"],
+  ["term-rassismus", "il razzismo", "der Rassismus"],
+  ["term-witz", "la battuta; la barzelletta", "der Witz", "die Witze"],
+  ["term-humor", "l'umorismo", "der Humor"],
+  ["term-abenteuer", "l'avventura", "das Abenteuer", "die Abenteuer"],
+  ["term-art", "il tipo; il modo", "die Art", "die Arten"],
+  ["term-charakter", "il carattere", "der Charakter", "die Charaktere"],
+  ["term-fan", "il/la fan; il/la tifoso/a", "der Fan", "die Fans"],
+  ["term-form", "la forma", "die Form", "die Formen"],
+  ["term-fernsehsender", "l'emittente televisiva", "der Fernsehsender", "die Fernsehsender"],
+  ["term-fernsehstar", "la star della televisione", "der Fernsehstar", "die Fernsehstars"],
+  ["term-jury", "la giuria", "die Jury", "die Jurys"],
+  ["term-sendung", "il programma televisivo; la trasmissione", "die Sendung", "die Sendungen"],
+  ["term-tagesprogramm", "la programmazione diurna", "das Tagesprogramm", "die Tagesprogramme"],
+  ["term-publikum", "il pubblico", "das Publikum"],
+  ["term-satz", "la frase", "der Satz", "die Sätze"],
+  ["term-figur", "il personaggio; la figura", "die Figur", "die Figuren"],
+  ["term-spruch", "la battuta; il detto", "der Spruch", "die Sprüche"],
+  ["term-ruhe", "la calma; la tranquillità", "die Ruhe"],
+  ["term-wiederholung", "la replica; la ripetizione", "die Wiederholung", "die Wiederholungen"],
+  ["term-hoelle", "l'inferno", "die Hölle", "die Höllen"],
+  ["term-zuschauer", "lo spettatore", "der Zuschauer", "die Zuschauer"],
+  ["term-talkshow", "il talk show", "die Talkshow", "die Talkshows"]
+], 37);
+
+addStableWords("Aggettivi", [
+  ["adj-temperamentvoll", "passionale; temperamentale", "temperamentvoll"],
+  ["adj-herzlich", "caloroso/a; affettuoso/a", "herzlich"],
+  ["adj-unpuenktlich", "non puntuale; ritardatario/a", "unpünktlich"],
+  ["adj-emotional", "emotivo/a", "emotional"],
+  ["adj-gastfreundlich", "ospitale", "gastfreundlich"],
+  ["adj-laut", "rumoroso/a; forte (di un suono)", "laut"],
+  ["adj-miesepetrig", "musone; scontroso/a", "miesepetrig"],
+  ["adj-pessimistisch", "pessimista (detto di persona); pessimistico/a", "pessimistisch"],
+  ["adj-schlecht-gelaunt", "di cattivo umore", "schlecht gelaunt"],
+  ["adj-beliebt", "popolare; benvoluto/a", "beliebt"],
+  ["adj-humorlos", "senza senso dell'umorismo", "humorlos"],
+  ["adj-nervig", "fastidioso/a; irritante", "nervig"],
+  ["adj-aufmerksam", "attento/a; premuroso/a", "aufmerksam"],
+  ["adj-grell", "sgargiante; abbagliante", "grell"]
+], 37);
+
+addStableWords("Verbi", [
+  ["verb-sich-lustig-machen", "prendere in giro qualcuno", "sich über jemanden lustig machen"],
+  ["verb-beleidigen", "offendere qualcuno", "jemanden beleidigen"],
+  ["verb-sich-ausgeschlossen-fuehlen", "sentirsi escluso/a", "sich ausgeschlossen fühlen"],
+  ["verb-respektieren", "rispettare", "respektieren"],
+  ["verb-starren", "fissare; stare a guardare", "starren"],
+  ["verb-nerven", "dare fastidio; irritare", "nerven"],
+  ["verb-kommentieren", "commentare", "kommentieren"],
+  ["verb-erleben", "vivere; fare esperienza di", "erleben"],
+  ["verb-begruenden", "motivare; giustificare", "begründen"],
+  ["verb-klischee-bedienen", "assecondare; riproporre uno stereotipo", "ein Klischee bedienen"],
+  ["verb-herummeckern", "brontolare; lamentarsi continuamente", "herummeckern"],
+  ["verb-begeistern", "entusiasmare; appassionare", "begeistern"],
+  ["verb-aufmerksam-werden", "accorgersi di; diventare consapevole", "aufmerksam werden auf + Akk."],
+  ["verb-auf-sendung-gehen", "andare in onda", "auf Sendung gehen"],
+  ["verb-gut-ankommen", "essere ben accolto/a; essere apprezzato/a", "gut ankommen"]
+], 37);
+
+addStableWords("Parole utili", [
+  ["word-staendig", "continuamente; costantemente", "ständig"],
+  ["word-offenbar", "a quanto pare; apparentemente", "offenbar"],
+  ["word-jede-menge", "un sacco di; una gran quantità di", "jede Menge"]
+], 37);
+
+addStableWords("Redemittel", [
+  ["phrase-da-stimme-zu", "Sono d'accordo con te.", "Da stimme ich dir zu."],
+  ["phrase-kommt-darauf-an", "Dipende.", "Das kommt darauf an."],
+  ["phrase-einmal-erlebt-dass", "Mi è capitato una volta che ...", "Ich habe einmal erlebt, dass ..."],
+  ["phrase-schon-einmal-passiert", "Mi è già successo che ...", "Mir ist schon einmal passiert, dass ..."],
+  ["phrase-dabei-gefuehlt", "In quel momento mi sono sentito/a ...", "Ich habe mich dabei ... gefühlt."],
+  ["phrase-stimmt-nicht-immer", "Non è sempre vero.", "Das stimmt nicht immer."],
+  ["phrase-nicht-alle-in-einen-topf", "Non si può fare di tutta l'erba un fascio.", "Man kann nicht alle in einen Topf werfen."],
+  ["phrase-das-finde-ich-lustig", "Lo trovo divertente.", "Das finde ich lustig."],
+  ["phrase-das-stoert-mich", "Mi dà fastidio.", "Das stört mich."],
+  ["phrase-unangenehm", "Mi mette a disagio.", "Das ist mir unangenehm."],
+  ["phrase-mit-humor", "La prendo con umorismo.", "Ich nehme das mit Humor."],
+  ["phrase-geht-zu-weit", "Questo va troppo oltre; mi sembra eccessivo.", "Das geht mir zu weit."],
+  ["phrase-darueber-lachen", "Riesco a riderci sopra.", "Ich kann darüber lachen."]
+], 37);
+
+// In questa lezione “ankommen” è usato nel senso di essere apprezzato.
+const ankommenCard = window.VOCABULARY.find((word) => word.de === "ankommen");
+if (ankommenCard) ankommenCard.it = "arrivare; essere ben accolto/a o apprezzato/a";
+
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
   word.category = "Verbi";
@@ -1427,6 +1659,10 @@ for (const word of window.VOCABULARY) {
     .replace(/\s+(?:an|auf|aus|bei|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)\s*$/i, "")
     .trim();
   word.participle = makeParticiple(verbInfinitive(word.de));
+  const verbForms = makeVerbForms(word);
+  word.prateritum = verbForms.prateritum;
+  word.perfekt = verbForms.perfekt;
+  word.combinedPastForms = `${verbForms.prateritum}\n${verbForms.perfekt}`;
 }
 
 // "Erfahren" è anche aggettivo (esperto/a) oltre che verbo (venire a sapere).
