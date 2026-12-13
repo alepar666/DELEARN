@@ -1,5 +1,5 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-10";
+window.VOCABULARY_UPDATED_AT = "2026-12-13";
 window.VOCABULARY_UPDATED_LESSON = 37;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
@@ -591,7 +591,7 @@ Object.assign(irregularParticipleForms, {
 const separablePrefixes = [
   "durcheinander", "auseinander", "herein", "heraus", "herum", "heran", "hierher", "hinauf", "hinein",
   "entlang", "vorbei", "zurück", "zusammen", "weiter", "wohl", "hoch", "heim", "los", "mit", "nach",
-  "weg", "hinzu", "hin", "her", "ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "raus",
+  "weg", "hinzu", "wahr", "hin", "her", "ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "raus",
   "rein", "um", "vor", "zu", "wieder"
 ];
 const inseparablePrefixes = ["be", "emp", "ent", "er", "ge", "miss", "ver", "zer", "über", "unter"];
@@ -647,7 +647,7 @@ const irregularPrateritumForms = Object.fromEntries(
 const prateritumSeparablePrefixes = [
   "durcheinander", "auseinander", "herein", "heraus", "herum", "heran", "hierher", "hinauf", "hinein",
   "entlang", "vorbei", "zurück", "zusammen", "weiter", "wohl", "hoch", "heim", "los", "mit", "nach",
-  "weg", "hinzu", "dran", "fern", "gut", "klar", "schief", "hin", "her", "ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "raus",
+  "weg", "hinzu", "dran", "fern", "gut", "klar", "schief", "wahr", "hin", "her", "ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "raus",
   "rein", "um", "vor", "zu", "wieder"
 ];
 const prateritumInseparablePrefixes = ["be", "emp", "ent", "er", "ge", "miss", "ver", "zer", "über", "unter", "wider"];
@@ -1649,6 +1649,72 @@ addStableWords("Redemittel", [
 // In questa lezione “ankommen” è usato nel senso di essere apprezzato.
 const ankommenCard = window.VOCABULARY.find((word) => word.de === "ankommen");
 if (ankommenCard) ankommenCard.it = "arrivare; essere ben accolto/a o apprezzato/a";
+
+addStableWords("Concetti e termini", [
+  ["climate-klimawandel", "il cambiamento climatico", "der Klimawandel"],
+  ["climate-erde", "la Terra", "die Erde"],
+  ["climate-million", "il milione", "die Million", "die Millionen"],
+  ["climate-temperatur", "la temperatura", "die Temperatur", "die Temperaturen"],
+  ["climate-temperaturschwankung", "la variazione di temperatura", "die Temperaturschwankung", "die Temperaturschwankungen"],
+  ["climate-anstieg", "l'aumento; la crescita", "der Anstieg", "die Anstiege"],
+  ["climate-treibhausgas", "il gas serra", "das Treibhausgas", "die Treibhausgase"],
+  ["climate-mensch", "l'essere umano", "der Mensch", "die Menschen"],
+  ["climate-co2-ausstoss", "le emissioni di CO₂", "der CO₂-Ausstoß"],
+  ["climate-atmosphaere", "l'atmosfera", "die Atmosphäre", "die Atmosphären"],
+  ["climate-folge", "la conseguenza", "die Folge", "die Folgen"],
+  ["climate-forscher", "il ricercatore", "der Forscher", "die Forscher"],
+  ["climate-temperaturfenster", "l'intervallo di temperatura", "das Temperaturfenster", "die Temperaturfenster"],
+  ["climate-hitze", "il caldo; la calura", "die Hitze"],
+  ["climate-hunger", "la fame", "der Hunger"],
+  ["climate-hochwasser", "la piena; l'acqua alta", "das Hochwasser"],
+  ["climate-wassermangel", "la carenza d'acqua", "der Wassermangel"],
+  ["climate-getreide", "i cereali; il grano", "das Getreide"],
+  ["climate-nahrungsmittel", "l'alimento; il genere alimentare", "das Nahrungsmittel", "die Nahrungsmittel"],
+  ["climate-produktion", "la produzione", "die Produktion", "die Produktionen"],
+  ["climate-meeresspiegel", "il livello del mare", "der Meeresspiegel", "die Meeresspiegel"],
+  ["climate-kuestenbewohner", "l'abitante della costa", "der Küstenbewohner", "die Küstenbewohner"],
+  ["climate-ueberschwemmung", "l'inondazione; l'alluvione", "die Überschwemmung", "die Überschwemmungen"],
+  ["climate-trinkwasser", "l'acqua potabile", "das Trinkwasser"],
+  ["climate-trinkwassermangel", "la carenza di acqua potabile", "der Trinkwassermangel"],
+  ["climate-bereich", "la zona; l'ambito", "der Bereich", "die Bereiche"],
+  ["climate-gut", "il bene; la risorsa", "das Gut", "die Güter"],
+  ["climate-situation", "la situazione", "die Situation", "die Situationen"],
+  ["climate-milliarde", "il miliardo", "die Milliarde", "die Milliarden"],
+  ["climate-jahrzehnt", "il decennio", "das Jahrzehnt", "die Jahrzehnte"],
+  ["climate-extremwetterlage", "la condizione meteorologica estrema", "die Extremwetterlage", "die Extremwetterlagen"],
+  ["climate-phaenomen", "il fenomeno", "das Phänomen", "die Phänomene"],
+  ["climate-naturkatastrophe", "la catastrofe naturale", "die Naturkatastrophe", "die Naturkatastrophen"],
+  ["climate-duerre", "la siccità", "die Dürre", "die Dürren"],
+  ["climate-waldbrand", "l'incendio boschivo", "der Waldbrand", "die Waldbrände"],
+  ["climate-erdrutsch", "la frana", "der Erdrutsch", "die Erdrutsche"],
+  ["climate-lawine", "la valanga", "die Lawine", "die Lawinen"],
+  ["climate-tropensturm", "la tempesta tropicale", "der Tropensturm", "die Tropenstürme"],
+  ["climate-klimaschutz", "la protezione del clima", "der Klimaschutz"],
+  ["climate-extremes-wetter", "condizioni meteorologiche estreme", "extremes Wetter"]
+], 37);
+
+addStableWords("Aggettivi", [
+  ["climate-global", "globale; mondiale", "global"],
+  ["climate-unnatuerlich", "innaturale; innaturalmente", "unnatürlich"],
+  ["climate-unbewohnbar", "inabitabile", "unbewohnbar"],
+  ["climate-selten", "raro/a", "selten"],
+  ["climate-katastrophal", "catastrofico/a; disastroso/a", "katastrophal"],
+  ["climate-schlimm", "grave; brutto/a", "schlimm"],
+  ["climate-extrem", "estremo/a", "extrem"]
+], 37);
+
+addStableWords("Verbi", [
+  ["climate-verursachen", "causare", "verursachen"],
+  ["climate-erwaermen", "riscaldare; riscaldarsi", "erwärmen"],
+  ["climate-sich-verschlimmern", "peggiorare", "sich verschlimmern"],
+  ["climate-wahrnehmen", "percepire; avvertire", "wahrnehmen"],
+  ["climate-ueberleben", "sopravvivere", "überleben"],
+  ["climate-drohen", "minacciare", "drohen"]
+], 37);
+
+addStableWords("Parole utili", [
+  ["climate-ungefaehr", "circa; approssimativamente", "ungefähr"]
+], 37);
 
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
