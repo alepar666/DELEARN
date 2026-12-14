@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-13";
-window.VOCABULARY_UPDATED_LESSON = 37;
+window.VOCABULARY_UPDATED_AT = "2026-12-14";
+window.VOCABULARY_UPDATED_LESSON = 38;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -579,7 +579,7 @@ const irregularParticipleForms = Object.fromEntries(
   irregularParticiplePairs.split(/\s+/).map((pair) => pair.split("|"))
 );
 Object.assign(irregularParticipleForms, {
-  haben: "gehabt", tun: "getan", wollen: "gewollt", "spazieren gehen": "spazieren gegangen",
+  haben: "gehabt", tun: "getan", wollen: "gewollt", können: "gekonnt", müssen: "gemusst", dürfen: "gedurft", sollen: "gesollt", "spazieren gehen": "spazieren gegangen",
   "auswendig lernen": "auswendig gelernt", "werbung machen": "Werbung gemacht",
   wehtun: "wehgetan", leidtun: "leidgetan", wiederholen: "wiederholt", erschrecken: "erschrocken / erschreckt",
   zusammenbrechen: "zusammengebrochen", zusammentreffen: "zusammengetroffen", erbrechen: "erbrochen", biegen: "gebogen",
@@ -643,6 +643,9 @@ schlafen|schlief schieben|schob schwinden|schwand weisen|wies
 const irregularPrateritumForms = Object.fromEntries(
   irregularPrateritumPairs.split(/\s+/).map((pair) => pair.split("|"))
 );
+Object.assign(irregularPrateritumForms, {
+  können: "konnte", müssen: "musste", dürfen: "durfte", sollen: "sollte"
+});
 
 const prateritumSeparablePrefixes = [
   "durcheinander", "auseinander", "herein", "heraus", "herum", "heran", "hierher", "hinauf", "hinein",
@@ -705,7 +708,7 @@ const fixedVerbForms = {
 
 const seinPerfektVerbs = new Set(`
 abfahren abfliegen ankommen auffallen aufgehen aufstehen aufwachen aufwachsen auftreten ausgehen aussteigen aussterben
-bleiben drankommen einfallen eingehen einschlafen einsteigen einziehen entlanggehen entstehen eintreten erscheinen fallen fahren fliegen fliehen
+bleiben drankommen einfallen eingehen einschlafen einsteigen einziehen entlanggehen entstehen eintreten erscheinen fallen fahren fliegen fliehen landen
 gelingen geschehen gehen heimkommen herankommen hereinkommen hierherkommen hinaufgehen hineingehen hinfahren hingehen klarkommen kommen laufen
 losfahren losgehen passieren rausgehen reisen schiefgehen schwimmen sein springen steigen sterben stolpern verschwinden wachsen wandern wegfahren weggehen
 werden zurückgehen zurückkommen zufallen folgen vergehen umziehen reiten zusammenbrechen zusammentreffen zusammenziehen auswandern einwandern
@@ -1716,6 +1719,33 @@ addStableWords("Parole utili", [
   ["climate-ungefaehr", "circa; approssimativamente", "ungefähr"]
 ], 37);
 
+addStableWords("Concetti e termini", [
+  ["hilfe", "l'aiuto", "die Hilfe", "die Hilfen"],
+  ["fuehrerschein", "la patente di guida", "der Führerschein", "die Führerscheine"],
+  ["unterstuetzung", "il sostegno; l'appoggio", "die Unterstützung", "die Unterstützungen"],
+  ["panne", "il guasto; l'inconveniente", "die Panne", "die Pannen"],
+  ["geld", "il denaro; i soldi", "das Geld"],
+  ["zeit", "il tempo", "die Zeit", "die Zeiten"],
+  ["sprachgenie", "il genio delle lingue", "das Sprachgenie", "die Sprachgenies"],
+  ["wort", "la parola", "das Wort", "die Wörter"],
+  ["lust", "la voglia; il desiderio", "die Lust"],
+  ["zentrum", "il centro", "das Zentrum", "die Zentren"]
+], 38);
+
+addStableWords("Aggettivi", [
+  ["reich", "ricco/a", "reich"]
+], 38);
+
+addStableWords("Verbi", [
+  ["modal-koennen", "potere; essere in grado di", "können"],
+  ["modal-muessen", "dovere; essere necessario", "müssen"],
+  ["modal-duerfen", "potere; avere il permesso di", "dürfen"],
+  ["modal-sollen", "dovere; essere tenuto/a a", "sollen"],
+  ["verb-mitspielen", "giocare nella squadra; partecipare", "mitspielen"],
+  ["verb-mitlaufen", "correre insieme; partecipare a una corsa", "mitlaufen"],
+  ["verb-landen", "atterrare", "landen"]
+], 38);
+
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
   word.category = "Verbi";
@@ -2044,4 +2074,27 @@ addGrammarQuestions([
   ["l35-preposition-cases", "PREPOSIZIONI E CASI", "Quali casi reggono statt/anstatt, ohne e trotz?", "statt/anstatt + Genitiv; ohne + Akkusativ; trotz + Genitiv", "Per esempio: «anstatt eines Autos», «ohne Regenschirm», «trotz des Regens»."],
   ["l35-n-deklination-rule", "N-DEKLINATION", "Che cosa succede ai sostantivi maschili della N-Deklination?", "Prendono -(e)n in tutti i casi tranne il nominativo singolare; il plurale prende -(e)n.", "Esempio: der Student, den Studenten, dem Studenten, des Studenten; plurale die Studenten."],
   ["l35-fragen-cases", "FRAGEN · CASI", "Quale caso si usa in fragen + persona e quale in fragen nach + informazione?", "Persona: Akkusativ; fragen nach + cosa: Dativ.", "«Ich frage den Lehrer»; «Ich frage nach dem Weg»." ]
+]);
+
+addGrammarQuestions([
+  ["l38-konjunktiv-two-forms", "KONJUNKTIV II · FORMAZIONE", "Quali due forme si usano per costruire il Konjunktiv II dei verbi?", "Forma sintetica sul modello del Präteritum; oppure würden + infinito.", "Esempi: ich äße einen Apfel / ich würde einen Apfel essen."],
+  ["l38-konjunktiv-endings", "KONJUNKTIV II · DESINENZE", "Quali desinenze si aggiungono alla radice per le forme sintetiche, nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie?", "-e; -est; -e; -en; -et; -en", "Per esempio: ich wäre, du wärst, er wäre, wir wären, ihr wäret, sie wären."],
+  ["l38-konjunktiv-weak-verbs", "KONJUNKTIV II · VERBI DEBOLI", "Come si forma il Konjunktiv II dei verbi deboli?", "Radice + -te, -test, -te, -ten, -tet, -ten.", "Esempi: machen → machte; sagen → sagte. Dopo radici in -t o -d si inserisce una e per facilitare la pronuncia: arbeiten → arbeitete. La forma può coincidere con il Präteritum indicativo."],
+  ["l38-konjunktiv-strong-verbs", "KONJUNKTIV II · VERBI FORTI", "Come si forma di norma la forma sintetica dei verbi forti?", "Si parte dalla radice del Präteritum; se possibile, a, o, u prendono l'Umlaut; poi si aggiungono le desinenze del Konjunktiv II.", "Esempi: fahren → führe; gehen → ginge; essen → äße."],
+  ["l38-konjunktiv-strong-examples", "KONJUNKTIV II · FORME IRREGOLARI", "Quali forme sintetiche corrispondono a beginnen, fahren, gehen ed essen alla prima o terza persona singolare?", "begänne; führe; ginge; äße", "Le forme si basano sul Präteritum irregolare e applicano l'Umlaut quando possibile."],
+  ["l38-konjunktiv-weak-examples", "KONJUNKTIV II · VERBI DEBOLI", "Quali forme sintetiche corrispondono a machen, sagen e arbeiten alla prima o terza persona singolare?", "machte; sagte; arbeitete", "Nei verbi deboli il Konjunktiv II coincide spesso con il Präteritum indicativo; per questo si usa spesso la forma con würde."],
+  ["l38-konjunktiv-sein-paradigm", "KONJUNKTIV II · SEIN", "Coniuga sein al Konjunktiv II nell'ordine ich, du, er/sie/es/man, wir, ihr, sie/Sie.", "wäre; wärst; wäre; wären; wärt; wären", "La forma singolare e la seconda persona plurale prendono l'Umlaut: wäre, wärst, wärt."],
+  ["l38-konjunktiv-haben-paradigm", "KONJUNKTIV II · HABEN", "Coniuga haben al Konjunktiv II nell'ordine ich, du, er/sie/es/man, wir, ihr, sie/Sie.", "hätte; hättest; hätte; hätten; hättet; hätten", "La radice Präteritum hatt- prende l'Umlaut: hätt-."],
+  ["l38-konjunktiv-wuerde-paradigm", "KONJUNKTIV II · WÜRDEN", "Coniuga werden nella costruzione würde + infinito nell'ordine ich, du, er/sie/es/man, wir, ihr, sie/Sie.", "würde; würdest; würde; würden; würdet; würden", "L'infinito del verbo principale va alla fine: «Ich würde einen Apfel essen»."],
+  ["l38-konjunktiv-wuerde-order", "KONJUNKTIV II · ORDINE DELLE PAROLE", "Nella costruzione würde + infinito, dove va l'infinito del verbo principale?", "Alla fine della frase o della proposizione.", "Esempio: «Ich würde einen Apfel essen»; nella subordinata: «Wenn ich Zeit hätte, würde ich kommen»."],
+  ["l38-konjunktiv-modals-rule", "KONJUNKTIV II · MODALI E AUSILIARI", "Come si usano gli ausiliari e i verbi modali al Konjunktiv II secondo la lezione?", "Con la loro forma sintetica; non con la perifrasi würden + infinito.", "Esempi: «Wenn ich Zeit hätte» e «Wenn ich reich wäre»; con un modale: «Er könnte mitspielen»."],
+  ["l38-konjunktiv-modal-koennen", "KONJUNKTIV II · KÖNNEN", "Coniuga können al Konjunktiv II nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie.", "könnte; könntest; könnte; könnten; könntet; könnten", "La forma si ottiene da konnte con Umlaut sulla o."],
+  ["l38-konjunktiv-modal-muessen", "KONJUNKTIV II · MÜSSEN", "Coniuga müssen al Konjunktiv II nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie.", "müsste; müsstest; müsste; müssten; müsstet; müssten", "La forma si ottiene da musste con Umlaut sulla u."],
+  ["l38-konjunktiv-modal-duerfen", "KONJUNKTIV II · DÜRFEN", "Coniuga dürfen al Konjunktiv II nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie.", "dürfte; dürftest; dürfte; dürften; dürftet; dürften", "La forma si ottiene da durfte con Umlaut sulla u."],
+  ["l38-konjunktiv-modal-sollen", "KONJUNKTIV II · SOLLEN", "Coniuga sollen al Konjunktiv II nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie.", "sollte; solltest; sollte; sollten; solltet; sollten", "Sollen non prende l'Umlaut."],
+  ["l38-konjunktiv-modal-wollen", "KONJUNKTIV II · WOLLEN", "Coniuga wollen al Konjunktiv II nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie.", "wollte; wolltest; wollte; wollten; wolltet; wollten", "Wollen non prende l'Umlaut."],
+  ["l38-konjunktiv-modal-moegen", "KONJUNKTIV II · MÖGEN", "Coniuga mögen al Konjunktiv II nell'ordine ich, du, er/sie/es, wir, ihr, sie/Sie.", "möchte; möchtest; möchte; möchten; möchtet; möchten", "La tabella della lezione usa möchte come forma di Konjunktiv II di mögen."],
+  ["l38-konjunktiv-past", "KONJUNKTIV II · IPOTESI PASSATE", "Come si forma il Konjunktiv II per parlare di un'ipotesi non realizzata nel passato?", "hätte o wäre + Partizip II", "Si usa l'ausiliare al Konjunktiv II e il participio del verbo: «Wenn ich Zeit gehabt hätte, wäre ich zu dir gekommen»."],
+  ["l38-konjunktiv-past-example", "KONJUNKTIV II · TRADUZIONE", "Come si dice «Se avessi avuto tempo, sarei venuta da te»?", "Wenn ich Zeit gehabt hätte, wäre ich zu dir gekommen.", "Haben forma l'ipotesi passata con hätte gehabt; kommen usa sein: wäre gekommen."],
+  ["l38-konjunktiv-wenn", "KONJUNKTIV II · FRASE IPOTETICA", "In «Wenn ich reich wäre, müsste ich nicht mehr arbeiten», quali forme esprimono l'ipotesi e come si dispone il verbo nella subordinata con wenn?", "wäre e müsste sono forme di Konjunktiv II; nella subordinata con wenn il verbo va in fondo.", "La frase significa «Se fossi ricco/a, non dovrei più lavorare»." ]
 ]);
