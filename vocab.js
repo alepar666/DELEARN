@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-14";
-window.VOCABULARY_UPDATED_LESSON = 38;
+window.VOCABULARY_UPDATED_AT = "2026-12-15";
+window.VOCABULARY_UPDATED_LESSON = 39;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -1746,6 +1746,71 @@ addStableWords("Verbi", [
   ["verb-landen", "atterrare", "landen"]
 ], 38);
 
+addStableWords("Lavoro", [
+  ["work-arbeitsmoeglichkeit", "la possibilità di lavoro", "die Arbeitsmöglichkeit", "die Arbeitsmöglichkeiten"],
+  ["work-fachkraft", "il/la professionista qualificato/a", "die Fachkraft", "die Fachkräfte"],
+  ["work-gesundheitswesen", "il sistema sanitario", "das Gesundheitswesen"],
+  ["work-handwerk", "l'artigianato; il mestiere artigiano", "das Handwerk", "die Handwerke"],
+  ["work-bauwesen", "il settore edilizio", "das Bauwesen"],
+  ["work-gastronomie", "la ristorazione; la gastronomia", "die Gastronomie"],
+  ["work-krankenpfleger", "l'infermiere / l'infermiera", "der Krankenpfleger / die Krankenpflegerin", "die Krankenpfleger / die Krankenpflegerinnen"],
+  ["work-elektriker", "l'elettricista", "der Elektriker / die Elektrikerin", "die Elektriker / die Elektrikerinnen"],
+  ["work-informatiker", "l'informatico / l'informatica", "der Informatiker / die Informatikerin", "die Informatiker / die Informatikerinnen"],
+  ["work-koch", "il cuoco / la cuoca", "der Koch / die Köchin", "die Köche / die Köchinnen"],
+  ["work-deutschkenntnisse", "le conoscenze del tedesco", "die Deutschkenntnisse"],
+  ["work-arbeitssuche", "la ricerca di lavoro", "die Arbeitssuche"],
+  ["work-anerkennung", "il riconoscimento", "die Anerkennung", "die Anerkennungen"],
+  ["work-berufsabschluss", "il titolo professionale", "der Berufsabschluss", "die Berufsabschlüsse"],
+  ["work-krankenpflege", "l'assistenza infermieristica", "die Krankenpflege"],
+  ["work-qualifikation", "la qualifica", "die Qualifikation", "die Qualifikationen"],
+  ["work-behoerde", "l'autorità; l'ente pubblico", "die Behörde", "die Behörden"],
+  ["work-betrieb", "l'azienda", "der Betrieb", "die Betriebe"],
+  ["work-berufserfahrung", "l'esperienza professionale", "die Berufserfahrung"],
+  ["work-herausforderung", "la sfida", "die Herausforderung", "die Herausforderungen"],
+  ["work-bewerbung", "la candidatura", "die Bewerbung", "die Bewerbungen"],
+  ["work-stelle", "il posto di lavoro", "die Stelle", "die Stellen"]
+], 39);
+
+addStableWords("Concetti e termini", [
+  ["term-auslaender", "lo straniero / la straniera", "der Ausländer / die Ausländerin", "die Ausländer / die Ausländerinnen"],
+  ["term-alltag", "la vita quotidiana", "der Alltag"],
+  ["term-schwierigkeit", "la difficoltà", "die Schwierigkeit", "die Schwierigkeiten"],
+  ["term-motivation", "la motivazione", "die Motivation", "die Motivationen"],
+  ["term-standpunkt", "il punto di vista", "der Standpunkt", "die Standpunkte"],
+  ["term-diplom", "il diploma", "das Diplom", "die Diplome"],
+  ["term-fuehrerscheinpruefung", "l'esame di guida", "die Führerscheinprüfung", "die Führerscheinprüfungen"],
+  ["term-saustall", "il porcile; un gran disordine (colloquiale)", "der Saustall", "die Sauställe"],
+  ["term-all", "lo spazio (cosmico)", "das All"],
+  ["term-boden", "il pavimento; il suolo", "der Boden", "die Böden"],
+  ["term-punkt", "il punto", "der Punkt", "die Punkte"]
+], 39);
+
+addStableWords("Verbi", [
+  ["verb-erobern", "conquistare", "erobern"],
+  ["verb-behandeln", "trattare", "behandeln"],
+  ["verb-anerkennen", "riconoscere (un titolo o una qualifica)", "anerkennen"],
+  ["verb-ausreichen", "bastare; essere sufficiente", "ausreichen"],
+  ["verb-erlernen", "imparare (un mestiere o una competenza)", "erlernen"],
+  ["verb-studieren", "studiare all'università", "studieren"],
+  ["verb-telefonieren", "telefonare", "telefonieren"]
+], 39);
+
+addStableWords("Redemittel", [
+  ["phrase-ich-sehe-das-anders", "la vedo diversamente", "Ich sehe das anders."],
+  ["phrase-anderer-meinung", "ho un'opinione diversa", "Ich bin anderer Meinung."],
+  ["phrase-das-stimmt-aber", "è vero, ma ...", "Das stimmt, aber ..."],
+  ["phrase-ein-vorteil-ist", "un vantaggio è ...", "Ein Vorteil ist ..."],
+  ["phrase-ein-nachteil-ist", "uno svantaggio è ...", "Ein Nachteil ist ..."],
+  ["phrase-besser-als", "meglio di ...", "besser als ..."],
+  ["phrase-genauso-wichtig-wie", "importante quanto ...", "genauso wichtig wie ..."],
+  ["phrase-stelle-finden", "trovare un posto di lavoro", "eine Stelle finden"],
+  ["phrase-ausbildung-machen", "fare una formazione professionale", "eine Ausbildung machen"],
+  ["phrase-gut-bezahlt", "ben retribuito/a", "gut bezahlt"],
+  ["phrase-an-deiner-stelle", "al tuo posto", "an deiner Stelle"],
+  ["phrase-als-ob", "come se ...", "als ob ..."],
+  ["phrase-in-wirklichkeit", "in realtà", "in Wirklichkeit"]
+], 39);
+
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
   word.category = "Verbi";
@@ -2097,4 +2162,24 @@ addGrammarQuestions([
   ["l38-konjunktiv-past", "KONJUNKTIV II · IPOTESI PASSATE", "Come si forma il Konjunktiv II per parlare di un'ipotesi non realizzata nel passato?", "hätte o wäre + Partizip II", "Si usa l'ausiliare al Konjunktiv II e il participio del verbo: «Wenn ich Zeit gehabt hätte, wäre ich zu dir gekommen»."],
   ["l38-konjunktiv-past-example", "KONJUNKTIV II · TRADUZIONE", "Come si dice «Se avessi avuto tempo, sarei venuta da te»?", "Wenn ich Zeit gehabt hätte, wäre ich zu dir gekommen.", "Haben forma l'ipotesi passata con hätte gehabt; kommen usa sein: wäre gekommen."],
   ["l38-konjunktiv-wenn", "KONJUNKTIV II · FRASE IPOTETICA", "In «Wenn ich reich wäre, müsste ich nicht mehr arbeiten», quali forme esprimono l'ipotesi e come si dispone il verbo nella subordinata con wenn?", "wäre e müsste sono forme di Konjunktiv II; nella subordinata con wenn il verbo va in fondo.", "La frase significa «Se fossi ricco/a, non dovrei più lavorare»." ]
+]);
+
+addGrammarQuestions([
+  ["l39-past-auxiliary", "KONJUNKTIV II · PASSATO", "Come scegli l'ausiliare per il Konjunktiv II passato?", "Usa haben o sein al Konjunktiv II, secondo l'ausiliare del Perfekt, con il Partizip II.", "«Ich hätte gelernt» e «ich wäre gegangen»."],
+  ["l39-past-order", "KONJUNKTIV II · ORDINE", "Completa «Wenn ich mehr Geld ___, ___ ich ein Auto gekauft». (avere, ipotesi passata)", "gehabt hätte, hätte", "Nella subordinata il participio precede l'ausiliare. La frase completa è «Wenn ich mehr Geld gehabt hätte, hätte ich ein Auto gekauft»."],
+  ["l39-mixed-times", "KONJUNKTIV II · TEMPI MISTI", "Come esprimi una condizione passata non realizzata con una conseguenza nel presente?", "Konjunktiv II passato nella condizione e Konjunktiv II presente nella conseguenza.", "«Wenn ich gestern gelernt hätte, wüsste ich jetzt die Antwort»."],
+  ["l39-double-infinitive-rule", "KONJUNKTIV II · DOPPIO INFINITO", "Come si forma il Perfekt con un verbo modale che accompagna un altro infinito?", "Ausiliare haben + infinito del verbo principale + infinito del modale.", "«Ich habe ihn anrufen müssen». Al Konjunktiv II passato si usa hätte: «Ich hätte ihn anrufen müssen»."],
+  ["l39-double-infinitive-alone", "VERBI MODALI · DOPPIO INFINITO", "Che cosa cambia nel Perfekt di müssen quando il modale è usato da solo?", "Senza un altro infinito può usare il participio gemusst. Con un altro infinito si usa müssen.", "Confronta «Ich habe das gemusst» con «Ich habe gehen müssen»."],
+  ["l39-double-infinitive-order", "KONJUNKTIV II · SUBORDINATA", "Completa «Wenn ich ihn doch nur ___!» (hätte, anrufen, können)", "hätte anrufen können", "Con il doppio infinito nella subordinata, l'ausiliare precede i due infiniti."],
+  ["l39-als-ob", "KONJUNKTIV II · ALS OB", "Come costruisci una frase con als ob per dire «come se»?", "Als ob introduce una subordinata con il verbo coniugato alla fine.", "«Er tut so, als ob er reich wäre». È possibile anche «als wäre er reich»."],
+  ["l39-an-deiner-stelle", "KONJUNKTIV II · CONSIGLIO", "Come diresti «Al tuo posto non gli avrei telefonato»?", "An deiner Stelle hätte ich ihn nicht angerufen.", "Per un consiglio riferito al passato si usa qui hätte + Partizip II."],
+  ["l39-translation-study", "TRADUCI · IPOTESI PASSATA", "Traduci «Se avessi studiato di più, avrei preso un bel voto».", "Wenn ich mehr gelernt hätte, hätte ich eine gute Note bekommen.", "L'ipotesi e il risultato si riferiscono entrambi al passato."],
+  ["l39-translation-child", "TRADUCI · ALS OB", "Traduci «I miei genitori mi trattano come se fossi un bambino».", "Meine Eltern behandeln mich, als ob ich ein Kind wäre.", "Wäre chiude la subordinata introdotta da als ob."],
+  ["l39-translation-help", "TRADUCI · IPOTESI PASSATA", "Traduci «Ti avrei aiutato se avessi potuto».", "Ich hätte dir geholfen, wenn ich gekonnt hätte.", "Helfen regge il dativo: dir. Qui können è usato senza un altro infinito espresso."],
+  ["l39-translation-train", "TRADUCI · IPOTESI PASSATA", "Traduci «Se mi fossi alzato prima, non avrei perso il treno».", "Wenn ich früher aufgestanden wäre, hätte ich den Zug nicht verpasst.", "Aufstehen usa sein nel Perfekt, verpassen usa haben."],
+  ["l39-translation-should", "TRADUCI · VERBO MODALE", "Traduci «Non avresti dovuto venire».", "Du hättest nicht kommen sollen.", "Con kommen e sollen al passato ipotetico si usa il doppio infinito."],
+  ["l39-translation-question", "TRADUCI · VERBO MODALE", "Traduci «Potrei farti una domanda?».", "Könnte ich dir eine Frage stellen?", "Könnte è il Konjunktiv II di können e rende la richiesta più cortese."],
+  ["l39-mixed-exercise", "COMPLETA · TEMPI MISTI", "Completa «Wenn ich gestern fleißig ___, ___ ich jetzt die Antwort». (lernen, wissen)", "gelernt hätte, wüsste", "La condizione riguarda ieri e la conseguenza riguarda il presente."],
+  ["l39-modal-exercise", "COMPLETA · VERBO MODALE", "Completa «Wenn das Kind früher nach Hause gekommen wäre, ___ es jetzt noch fernsehen». (dürfen)", "dürfte", "Dürfte esprime una possibilità o un permesso ipotetico nel presente."],
+  ["l39-exercise-license", "COMPLETA · IPOTESI", "Completa «Wenn Edith die Führerscheinprüfung bestanden hätte, ___ sie jetzt ein Auto kaufen». (werden)", "würde", "La condizione è passata e il risultato è presentato come attuale."]
 ]);
