@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-15";
-window.VOCABULARY_UPDATED_LESSON = 39;
+window.VOCABULARY_UPDATED_AT = "2026-12-17";
+window.VOCABULARY_UPDATED_LESSON = 40;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -1811,6 +1811,23 @@ addStableWords("Redemittel", [
   ["phrase-in-wirklichkeit", "in realtà", "in Wirklichkeit"]
 ], 39);
 
+addStableWords("Concetti e termini", [
+  ["term-zeitmaschine", "la macchina del tempo", "die Zeitmaschine", "die Zeitmaschinen"],
+  ["term-missverstaendnis", "il malinteso", "das Missverständnis", "die Missverständnisse"],
+  ["term-aufgabenverteilung", "la distribuzione dei compiti", "die Aufgabenverteilung", "die Aufgabenverteilungen"],
+  ["term-rolle", "il ruolo", "die Rolle", "die Rollen"]
+], 40);
+
+addStableWords("Verbi", [
+  ["verb-beimessen", "attribuire (importanza) a", "beimessen + Dat."]
+], 40);
+
+addStableWords("Redemittel", [
+  ["phrase-keine-rolle-spielen", "non avere importanza; non contare", "keine Rolle spielen"],
+  ["phrase-fragen-stellen", "porre domande", "Fragen stellen"],
+  ["phrase-weniger-bedeutung-beimessen", "dare meno importanza a", "weniger Bedeutung beimessen"]
+], 40);
+
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
   word.category = "Verbi";
@@ -2182,4 +2199,19 @@ addGrammarQuestions([
   ["l39-mixed-exercise", "COMPLETA · TEMPI MISTI", "Completa «Wenn ich gestern fleißig ___, ___ ich jetzt die Antwort». (lernen, wissen)", "gelernt hätte, wüsste", "La condizione riguarda ieri e la conseguenza riguarda il presente."],
   ["l39-modal-exercise", "COMPLETA · VERBO MODALE", "Completa «Wenn das Kind früher nach Hause gekommen wäre, ___ es jetzt noch fernsehen». (dürfen)", "dürfte", "Dürfte esprime una possibilità o un permesso ipotetico nel presente."],
   ["l39-exercise-license", "COMPLETA · IPOTESI", "Completa «Wenn Edith die Führerscheinprüfung bestanden hätte, ___ sie jetzt ein Auto kaufen». (werden)", "würde", "La condizione è passata e il risultato è presentato come attuale."]
+]);
+
+addGrammarQuestions([
+  ["l40-kein-nicht-rule", "NICHT O KEIN", "Quando si usa kein e quando si usa nicht per negare?", "Kein si usa al posto di ein per negare un nome, oppure davanti a un nome normalmente senza articolo. Nicht nega gli altri elementi della frase o l'intera affermazione.", "Esempi: «Ich habe keinen Hund» e «Ich lese das Buch nicht»."],
+  ["l40-kein-declension", "DECLINAZIONE DI KEIN", "Come si declina kein quando nega un nome?", "Come ein, adattandosi al genere, al numero e al caso del nome.", "Al maschile accusativo: «Ich habe keinen Hund». Al plurale: «Ich habe keine Bücher»."],
+  ["l40-kein-hunger", "COMPLETA CON KEIN", "Completa «Ich habe ___ Hunger». (nessuna fame)", "keinen", "Hunger è maschile e qui è accusativo. Kein prende la desinenza -en."],
+  ["l40-kein-deutsch", "COMPLETA CON KEIN", "Come si dice «Non so il tedesco» usando kein?", "Ich kann kein Deutsch.", "Deutsch è usato senza articolo e viene negato con kein."],
+  ["l40-nicht-focus", "POSIZIONE DI NICHT", "Da che cosa dipende la posizione di nicht nella frase?", "Da quale parola o parte della frase si vuole negare o mettere in contrasto.", "Il contrasto può riguardare il soggetto, l'oggetto o l'azione."],
+  ["l40-nicht-object", "NICHT · OGGETTO", "In «Ich lese nicht das Buch, sondern die Zeitung», che cosa è negato?", "L'oggetto das Buch. La persona legge il giornale, non il libro.", "Nicht precede l'elemento messo in contrasto con quello introdotto da sondern."],
+  ["l40-nicht-subject", "NICHT · SOGGETTO", "In «Nicht ich lese das Buch, sondern meine Frau», che cosa è negato?", "Il soggetto ich. È mia moglie a leggere il libro.", "Nicht precede il soggetto quando è quello l'elemento in contrasto."],
+  ["l40-nicht-action", "NICHT · AZIONE", "Completa «Ich lese das Buch nicht, sondern ___ Musik». (ascoltare)", "höre", "Qui il contrasto è tra le azioni: leggere il libro e ascoltare musica."],
+  ["l40-no-role", "KONJUNKTIV II · KEINE ROLLE SPIELEN", "Completa «Welchen Beruf würdest du wählen, wenn Geld überhaupt keine Rolle ___?». (spielen)", "spielen würde", "Il verbo coniugato della subordinata con wenn va in fondo. La frase usa anche il Konjunktiv II würde."],
+  ["l40-time-machine", "KONJUNKTIV II · IPOTESI", "Traduci «In quale epoca viaggeresti, se avessi una macchina del tempo?».", "In welche Zeit würdest du reisen, wenn du eine Zeitmaschine hättest.", "La subordinata con wenn chiude con hättest."],
+  ["l40-smartphones", "KONJUNKTIV II · IPOTESI", "Completa «Wie wäre dein Alltag, wenn es keine Smartphones ___?». (geben)", "gäbe", "Nel costrutto es gibt, il Konjunktiv II di geben è gäbe."],
+  ["l40-beimessen-dative", "BEIMESSEN · DATIV", "Quale caso regge «jemandem oder etwas Bedeutung beimessen»?", "Dativ", "Nell'espressione «der Arbeit weniger Bedeutung beimessen», der Arbeit è al dativo."]
 ]);
