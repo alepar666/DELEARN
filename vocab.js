@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-17";
-window.VOCABULARY_UPDATED_LESSON = 40;
+window.VOCABULARY_UPDATED_AT = "2026-12-29";
+window.VOCABULARY_UPDATED_LESSON = 42;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -1828,6 +1828,66 @@ addStableWords("Redemittel", [
   ["phrase-weniger-bedeutung-beimessen", "dare meno importanza a", "weniger Bedeutung beimessen"]
 ], 40);
 
+addStableWords("Concetti e termini", [
+  ["term-aktivsatz", "la frase attiva", "der Aktivsatz", "die Aktivsätze"],
+  ["term-passivsatz", "la frase passiva", "der Passivsatz", "die Passivsätze"],
+  ["term-vorgangspassiv", "il passivo di processo", "das Vorgangspassiv"],
+  ["term-zustandspassiv", "il passivo di stato", "das Zustandspassiv"],
+  ["term-modalverb", "il verbo modale", "das Modalverb", "die Modalverben"],
+  ["term-liebesroman", "il romanzo d'amore", "der Liebesroman", "die Liebesromane"],
+  ["term-ernte", "il raccolto", "die Ernte", "die Ernten"],
+  ["term-patent", "il brevetto", "das Patent", "die Patente"],
+  ["term-theorie", "la teoria", "die Theorie", "die Theorien"],
+  ["term-experiment", "l'esperimento", "das Experiment", "die Experimente"],
+  ["term-bibliothek", "la biblioteca", "die Bibliothek", "die Bibliotheken"],
+  ["term-fachabteilung", "il reparto specializzato", "die Fachabteilung", "die Fachabteilungen"],
+  ["term-gewitter", "il temporale", "das Gewitter", "die Gewitter"],
+  ["term-pinakothek", "la pinacoteca", "die Pinakothek", "die Pinakotheken"],
+  ["term-kamillentee", "la tisana alla camomilla", "der Kamillentee"],
+  ["term-handballmannschaft", "la squadra di pallamano", "die Handballmannschaft", "die Handballmannschaften"],
+  ["term-erfolg", "il successo", "der Erfolg", "die Erfolge"],
+  ["term-butter", "il burro", "die Butter"],
+  ["term-haustuer", "la porta di casa", "die Haustür", "die Haustüren"],
+  ["term-anweisung", "l'istruzione", "die Anweisung", "die Anweisungen"],
+  ["term-muttertag", "la festa della mamma", "der Muttertag"],
+  ["term-objekt", "l'oggetto", "das Objekt", "die Objekte"],
+  ["term-waschmaschine", "la lavatrice", "die Waschmaschine", "die Waschmaschinen"],
+  ["term-techniker", "il tecnico / la tecnica", "der Techniker / die Technikerin", "die Techniker / die Technikerinnen"],
+  ["term-maler", "il pittore / la pittrice", "der Maler / die Malerin", "die Maler / die Malerinnen"],
+  ["term-sektor", "il settore", "der Sektor", "die Sektoren"],
+  ["term-physiker", "il fisico / la fisica", "der Physiker / die Physikerin", "die Physiker / die Physikerinnen"],
+  ["term-wissenschaftler", "lo scienziato / la scienziata", "der Wissenschaftler / die Wissenschaftlerin", "die Wissenschaftler / die Wissenschaftlerinnen"],
+  ["term-patient", "il paziente / la paziente", "der Patient / die Patientin", "die Patienten / die Patientinnen"],
+  ["term-wanderer", "l'escursionista", "der Wanderer / die Wanderin", "die Wanderer / die Wanderinnen"]
+], 42);
+
+addStableWords("Aggettivi", [
+  ["adj-technisch", "tecnico/a", "technisch"],
+  ["adj-historisch", "storico/a", "historisch"],
+  ["adj-spannend", "avvincente", "spannend"],
+  ["adj-alliiert", "alleato/a", "alliiert"]
+], 42);
+
+addStableWords("Verbi", [
+  ["verb-retten", "salvare", "retten"],
+  ["verb-einfuehren", "introdurre", "einführen"],
+  ["verb-feststellen", "constatare; accertare", "feststellen"],
+  ["verb-anmelden", "registrare; presentare una domanda", "anmelden"],
+  ["verb-operieren", "operare", "operieren"],
+  ["verb-zurueckbringen", "riportare", "zurückbringen"],
+  ["verb-zumachen", "chiudere", "zumachen"],
+  ["verb-organisieren", "organizzare", "organisieren"],
+  ["verb-feiern", "festeggiare", "feiern"],
+  ["verb-praegen", "plasmare; segnare", "prägen"],
+  ["verb-gruenden", "fondare", "gründen"],
+  ["verb-sammeln", "raccogliere", "sammeln"],
+  ["verb-einteilen", "dividere; ripartire", "einteilen"],
+  ["verb-reparieren", "riparare", "reparieren"],
+  ["verb-ausstellen", "esporre", "ausstellen"],
+  ["verb-besiegen", "sconfiggere", "besiegen"],
+  ["verb-ueberraschen", "sorprendere", "überraschen"]
+], 42);
+
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
   word.category = "Verbi";
@@ -2214,4 +2274,44 @@ addGrammarQuestions([
   ["l40-time-machine", "KONJUNKTIV II · IPOTESI", "Traduci «In quale epoca viaggeresti, se avessi una macchina del tempo?».", "In welche Zeit würdest du reisen, wenn du eine Zeitmaschine hättest.", "La subordinata con wenn chiude con hättest."],
   ["l40-smartphones", "KONJUNKTIV II · IPOTESI", "Completa «Wie wäre dein Alltag, wenn es keine Smartphones ___?». (geben)", "gäbe", "Nel costrutto es gibt, il Konjunktiv II di geben è gäbe."],
   ["l40-beimessen-dative", "BEIMESSEN · DATIV", "Quale caso regge «jemandem oder etwas Bedeutung beimessen»?", "Dativ", "Nell'espressione «der Arbeit weniger Bedeutung beimessen», der Arbeit è al dativo."]
+]);
+
+addGrammarQuestions([
+  ["l42-passive-types", "PASSIV · DUE TIPI", "Qual è la differenza tra Vorgangspassiv e Zustandspassiv?", "Il Vorgangspassiv presenta il processo. Il Zustandspassiv presenta lo stato risultante.", "«Das Auto wird repariert» descrive la riparazione. «Das Auto ist repariert» descrive il risultato."],
+  ["l42-vorgang-form", "VORGANGSPASSIV · FORMAZIONE", "Come si forma il Vorgangspassiv?", "Werden al tempo richiesto + Partizip II.", "«Das Auto wird repariert» e «Das Auto wurde repariert»."],
+  ["l42-zustand-form", "ZUSTANDSPASSIV · FORMAZIONE", "Come si forma lo Zustandspassiv?", "Sein al tempo richiesto + Partizip II.", "«Das Auto ist repariert» descrive lo stato risultante."],
+  ["l42-active-object", "PASSIV · CASI", "Nel passaggio dall'attivo al passivo, che cosa diventa l'oggetto all'accusativo?", "Diventa il soggetto al nominativo, se il verbo ammette questa trasformazione.", "«Der Mechaniker repariert das Auto» diventa «Das Auto wird vom Mechaniker repariert»."],
+  ["l42-dative", "PASSIV · DATIV", "Che cosa succede all'oggetto al dativo quando trasformi una frase al passivo?", "Resta al dativo.", "«Der Vater bringt der kranken Tochter einen Kamillentee» diventa «Ein Kamillentee wird der kranken Tochter vom Vater gebracht»."],
+  ["l42-agent", "PASSIV · VON E DURCH", "Come puoi indicare l'agente o la causa nel passivo?", "Spesso von + Dativ per l'agente e durch + Akkusativ per la causa o il mezzo.", "«Vom Mechaniker» indica chi ripara. «Durch den Regen» indica la causa. Anche von può introdurre una causa."],
+  ["l42-state-agent", "ZUSTANDSPASSIV · AGENTE", "Perché nello Zustandspassiv spesso si omette chi ha compiuto l'azione?", "L'attenzione è sullo stato risultante. L'agente, soprattutto se umano, è poco comune.", "Per descrivere il risultato basta «Das Auto ist repariert». Per indicare il meccanico è naturale «Das Auto wurde vom Mechaniker repariert»."],
+  ["l42-worden", "VORGANGSPASSIV · PERFEKT", "Quale forma di werden si usa nel Perfekt del passivo?", "Worden, senza ge-.", "«Das Auto ist repariert worden». Geworden si usa invece con werden come verbo principale."],
+  ["l42-impersonal", "PASSIV · IMPERSONALE", "Come si trasforma «Man feiert die ganze Nacht» al passivo?", "Es wird die ganze Nacht gefeiert. Oppure «Die ganze Nacht wird gefeiert».", "Man scompare. Es non serve se un altro elemento occupa la prima posizione."],
+  ["l42-present", "PASSIV · PRÄSENS", "Completa le due forme di «Ein Liebesroman … schreiben» al Präsens, prima processo e poi stato.", "wird geschrieben / ist geschrieben", "La prima forma descrive il processo, la seconda il risultato."],
+  ["l42-preterite", "PASSIV · PRÄTERITUM", "Quali sono le forme al Präteritum di «Ein Liebesroman … schreiben», prima processo e poi stato?", "wurde geschrieben / war geschrieben", "Wurde viene da werden e war da sein."],
+  ["l42-perfect", "PASSIV · PERFEKT", "Quali sono le forme al Perfekt di «Ein Liebesroman … schreiben», prima processo e poi stato?", "ist geschrieben worden / ist geschrieben gewesen", "Il Perfekt dello stato è meno comune. Spesso si preferisce «war geschrieben»."],
+  ["l42-pluperfect", "PASSIV · PLUSQUAMPERFEKT", "Quali sono le forme al Plusquamperfekt di «Ein Liebesroman … schreiben», prima processo e poi stato?", "war geschrieben worden / war geschrieben gewesen", "La forma di stato è rara e richiede un contesto temporale adatto."],
+  ["l42-future-one", "PASSIV · FUTUR I", "Quali sono le forme al Futur I di «Ein Liebesroman … schreiben», prima processo e poi stato?", "wird geschrieben werden / wird geschrieben sein", "Nel processo compare l'infinito werden. Nello stato compare sein."],
+  ["l42-future-two", "PASSIV · FUTUR II", "Quali sono le forme al Futur II di «Ein Liebesroman … schreiben», prima processo e poi stato?", "wird geschrieben worden sein / wird geschrieben gewesen sein", "Le forme di stato con tempi composti sono poco usate."],
+  ["l42-modal-present", "PASSIV CON MODALE · PRÄSENS", "Completa «Das Auto … reparieren» con müssen al Präsens, prima processo e poi stato.", "muss repariert werden / muss repariert sein", "Il modale si coniuga e il passivo resta all'infinito."],
+  ["l42-modal-preterite", "PASSIV CON MODALE · PRÄTERITUM", "Completa «Das Auto … reparieren» con müssen al Präteritum, prima processo e poi stato.", "musste repariert werden / musste repariert sein", "Il Präteritum del modale è musste."],
+  ["l42-modal-perfect", "PASSIV CON MODALE · PERFEKT", "Come si forma il Perfekt di «Das Auto muss repariert werden»?", "Das Auto hat repariert werden müssen.", "Con il modale si usano i due infiniti finali. Per lo stato è «Das Auto hat repariert sein müssen»."],
+  ["l42-modal-pluperfect", "PASSIV CON MODALE · PLUSQUAMPERFEKT", "Come si forma il Plusquamperfekt di «Das Auto muss repariert werden»?", "Das Auto hatte repariert werden müssen.", "Per lo stato è «Das Auto hatte repariert sein müssen»."],
+  ["l42-modal-future", "PASSIV CON MODALE · FUTUR I", "Come si forma il Futur I di «Das Auto muss repariert werden»?", "Das Auto wird repariert werden müssen.", "Per lo stato è «Das Auto wird repariert sein müssen»."],
+  ["l42-modal-future-two", "PASSIV CON MODALE · FUTUR II", "Qual è la forma teorica al Futur II di «Das Auto muss repariert werden»?", "Das Auto wird repariert worden sein müssen.", "È grammaticalmente possibile, ma rarissima. Per lo stato la tabella riporta «Das Auto wird repariert gewesen sein müssen»."],
+  ["l42-transform-theory", "TRASFORMA AL PASSIVO", "Trasforma al Vorgangspassiv «Der Physiker entwickelte eine neue Theorie».", "Eine neue Theorie wurde vom Physiker entwickelt.", "Il Präteritum attivo diventa wurde + Partizip II."],
+  ["l42-transform-product", "TRASFORMA AL PASSIVO", "Trasforma al Vorgangspassiv «Die Firma hat ein neues Produkt eingeführt».", "Ein neues Produkt ist von der Firma eingeführt worden.", "Nel Perfekt del passivo si usa ist + Partizip II + worden."],
+  ["l42-transform-patent", "TRASFORMA AL PASSIVO", "Trasforma «Der Wissenschaftler meldet die Erfindung zum Patent an».", "Die Erfindung wird vom Wissenschaftler zum Patent angemeldet.", "Il prefisso separabile an- torna unito nel participio angemeldet."],
+  ["l42-transform-patient", "TRASFORMA AL PASSIVO", "Trasforma «Der Professor operierte den Patienten mit Erfolg».", "Der Patient wurde vom Professor mit Erfolg operiert.", "Den Patienten diventa il soggetto der Patient."],
+  ["l42-transform-call", "TRASFORMA AL PASSIVO", "Trasforma «Man hat dich nicht angerufen».", "Du bist nicht angerufen worden.", "Dich diventa du e man viene omesso."],
+  ["l42-transform-books", "TRASFORMA AL PASSIVO", "Trasforma «Alina bringt die Bücher in die Bibliothek zurück».", "Die Bücher werden von Alina in die Bibliothek zurückgebracht.", "Il verbo zurückbringen forma il participio zurückgebracht."],
+  ["l42-transform-door", "AZIONE GIÀ COMPIUTA", "Come rispondi a «Mach die Haustür zu!» indicando che è già stato fatto?", "Die Haustür ist schon zugemacht worden.", "Il Perfekt passivo presenta l'azione compiuta."],
+  ["l42-transform-weather", "TRASFORMA AL PASSIVO", "Trasforma «Das Gewitter überraschte die Wanderer».", "Die Wanderer wurden vom Gewitter überrascht.", "Il soggetto attivo indica la causa dell'evento. È possibile anche «durch das Gewitter»."],
+  ["l42-transform-water", "TRASFORMA AL PASSIVO", "Trasforma «Im Sommer trinkt man gern kaltes Wasser».", "Im Sommer wird gern kaltes Wasser getrunken.", "Kaltes Wasser diventa il soggetto al nominativo e man viene omesso."],
+  ["l42-active-society", "TRASFORMA ALL'ATTIVO", "Trasforma «Die Gesellschaft wurde durch technische Erfindungen stark geprägt».", "Technische Erfindungen prägten die Gesellschaft stark.", "Le invenzioni diventano il soggetto della frase attiva."],
+  ["l42-active-museum", "TRASFORMA ALL'ATTIVO", "Trasforma «Das Deutsche Museum wurde 1903 von Oskar von Miller gegründet».", "Oskar von Miller gründete 1903 das Deutsche Museum.", "Il complemento con von diventa il soggetto."],
+  ["l42-active-objects", "TRASFORMA ALL'ATTIVO", "Trasforma «In 54 Fachabteilungen des Deutschen Museums werden historisch bedeutende Objekte gesammelt».", "In 54 Fachabteilungen des Deutschen Museums sammelt man historisch bedeutende Objekte.", "Se l'agente non è indicato, si può usare man."],
+  ["l42-active-berlin", "TRASFORMA ALL'ATTIVO", "Trasforma «Berlin wurde von den vier alliierten Staaten in vier Sektoren eingeteilt».", "Die vier alliierten Staaten teilten Berlin in vier Sektoren ein.", "Einteilen è separabile. Nell'attivo ein va in fondo."],
+  ["l42-transform-washer", "COSTRUISCI IL PASSIVO · PERFEKT", "Usa reparieren al Perfekt passivo per dire che il tecnico purtroppo non ha riparato la lavatrice.", "Die Waschmaschine ist leider nicht vom Techniker repariert worden.", "Nel Perfekt del Vorgangspassiv si usa worden."],
+  ["l42-transform-exhibition", "COSTRUISCI IL PASSIVO · FUTUR I", "Componi una frase con ausstellen, viele Bilder, diese Pinakothek e ein junger Maler.", "Viele Bilder werden in dieser Pinakothek von einem jungen Maler ausgestellt werden.", "Nel Futur I passivo, werden coniugato precede il participio e l'infinito werden."],
+  ["l42-mothers-day", "COSTRUISCI IL PASSIVO · PERFEKT", "Come trasformi «Ihr Sohn hat die Mutter zum Muttertag angerufen»?", "Die Mutter ist zum Muttertag von ihrem Sohn angerufen worden.", "Die Mutter passa dall'accusativo al nominativo."]
 ]);
