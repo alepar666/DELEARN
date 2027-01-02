@@ -1,6 +1,6 @@
 /* Seed vocabulary: Italian, German, German plural (when useful). */
-window.VOCABULARY_UPDATED_AT = "2026-12-29";
-window.VOCABULARY_UPDATED_LESSON = 42;
+window.VOCABULARY_UPDATED_AT = "2027-01-02";
+window.VOCABULARY_UPDATED_LESSON = 43;
 window.VOCABULARY = [];
 const addWords = (category, rows) => {
   for (const [it, de, plural = ""] of rows) {
@@ -1888,6 +1888,30 @@ addStableWords("Verbi", [
   ["verb-ueberraschen", "sorprendere", "überraschen"]
 ], 42);
 
+addStableWords("Verbi", [
+  ["verb-applaudieren", "applaudire a", "applaudieren + Dat."],
+  ["verb-kuendigen", "licenziare qualcuno (con il dativo)", "kündigen + Dat."],
+  ["verb-zustimmen", "approvare; dare il proprio assenso a", "zustimmen + Dat."],
+  ["verb-gehorchen", "obbedire a", "gehorchen + Dat."],
+  ["verb-misstrauen", "diffidare di", "misstrauen + Dat."],
+  ["verb-schaden", "nuocere a; danneggiare", "schaden + Dat."],
+  ["verb-nuetzen", "giovare a; essere utile a", "nützen + Dat."],
+  ["verb-glauben-dativ", "credere a qualcuno", "glauben + Dat."],
+  ["verb-weiterleiten", "inoltrare", "weiterleiten"],
+  ["verb-kontrollieren", "controllare", "kontrollieren"],
+  ["verb-untersuchen", "esaminare; visitare", "untersuchen"]
+], 43);
+
+addStableWords("Parole utili", [
+  ["term-redner", "l'oratore / l'oratrice", "der Redner / die Rednerin", "die Redner / die Rednerinnen"],
+  ["term-journalist", "il giornalista / la giornalista", "der Journalist / die Journalistin", "die Journalisten / die Journalistinnen"],
+  ["term-politiker", "il politico / la politica", "der Politiker / die Politikerin", "die Politiker / die Politikerinnen"],
+  ["term-gesetz", "la legge", "das Gesetz", "die Gesetze"],
+  ["term-lunge", "il polmone", "die Lunge", "die Lungen"],
+  ["term-bremse", "il freno", "die Bremse", "die Bremsen"],
+  ["term-anruf", "la telefonata", "der Anruf", "die Anrufe"]
+], 43);
+
 for (const word of window.VOCABULARY) {
   if (word.category !== "Verbi" && !verbRowsWithParticiple.has(word.de)) continue;
   word.category = "Verbi";
@@ -2314,4 +2338,37 @@ addGrammarQuestions([
   ["l42-transform-washer", "COSTRUISCI IL PASSIVO · PERFEKT", "Usa reparieren al Perfekt passivo per dire che il tecnico purtroppo non ha riparato la lavatrice.", "Die Waschmaschine ist leider nicht vom Techniker repariert worden.", "Nel Perfekt del Vorgangspassiv si usa worden."],
   ["l42-transform-exhibition", "COSTRUISCI IL PASSIVO · FUTUR I", "Componi una frase con ausstellen, viele Bilder, diese Pinakothek e ein junger Maler.", "Viele Bilder werden in dieser Pinakothek von einem jungen Maler ausgestellt werden.", "Nel Futur I passivo, werden coniugato precede il participio e l'infinito werden."],
   ["l42-mothers-day", "COSTRUISCI IL PASSIVO · PERFEKT", "Come trasformi «Ihr Sohn hat die Mutter zum Muttertag angerufen»?", "Die Mutter ist zum Muttertag von ihrem Sohn angerufen worden.", "Die Mutter passa dall'accusativo al nominativo."]
+]);
+
+addGrammarQuestions([
+  ["l43-dative-rule", "PASSIV · DATIV", "Che cosa succede al dativo in «Der Passant hilft dem alten Mann» quando trasformi al passivo?", "Dem alten Mann wird vom Passanten geholfen.", "Helfen regge il dativo. Dem alten Mann resta al dativo e la frase passiva non ha un soggetto al nominativo."],
+  ["l43-dative-subject", "PASSIV · DATIV", "In «Dem Mann wird geholfen», dem Mann è il soggetto al nominativo?", "No. È un complemento al dativo.", "Nel passivo impersonale di helfen non c'è un soggetto al nominativo. Il verbo resta alla terza persona singolare."],
+  ["l43-acc-dat", "PASSIV · AKKUSATIV E DATIV", "Trasforma «Die Lehrerin gibt dem Schüler ein Buch» al passivo.", "Dem Schüler wird von der Lehrerin ein Buch gegeben.", "Ein Buch passa da accusativo a nominativo. Dem Schüler resta al dativo."],
+  ["l43-es", "PASSIV · ES IMPERSONALE", "Riscrivi «Es wird dem Mann geholfen» iniziando con dem Mann.", "Dem Mann wird geholfen.", "Es occupa la prima posizione quando manca un altro elemento iniziale. Qui scompare."],
+  ["l43-haben", "PASSIV · LIMITI", "Perché «Ich habe einen Hund» normalmente non diventa «Ein Hund wird von mir gehabt»?", "Haben esprime possesso e in questo uso normalmente non forma il passivo.", "Non basta che un verbo abbia un complemento all'accusativo per poterlo trasformare al passivo."],
+  ["l43-knowledge", "PASSIV · LIMITI", "Si usa normalmente il passivo di «Ich kenne die Frau» o «Ich weiß die Antwort»?", "No. In questi usi kennen e wissen non formano normalmente il passivo.", "Esprimono uno stato di conoscenza. Per esempio si può riformulare «Die Antwort ist mir bekannt»."],
+  ["l43-es-gibt", "PASSIV · ES GIBT", "Si può trasformare «Es gibt viele Museen» in «Viele Museen werden gegeben»?", "No. Es gibt nel senso di «ci sono» non ha questa forma passiva.", "Geben può invece formare il passivo nel senso di dare, come in «Das Buch wird dem Schüler gegeben»."],
+  ["l43-movement", "PASSIV · VERBI INTRANSITIVI", "Tutti i verbi di movimento escludono il passivo? Come traduci «Si balla qui»?", "No. Hier wird getanzt.", "Anche alcuni verbi intransitivi di attività ammettono il passivo impersonale. Verbi come wachsen o einschlafen normalmente non lo ammettono."],
+  ["l43-reflexive", "PASSIV · RIFLESSIVI", "I verbi riflessivi formano normalmente il passivo?", "Di norma no. Es wird sich an die alten Zeiten erinnert è un uso marcato.", "La scheda mostra questa costruzione impersonale. È attestata, ma varia per registro e regione e non tutti i parlanti la accettano. Una forma neutra è «Man erinnert sich an die alten Zeiten»."],
+  ["l43-gratulate", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Ich gratuliere meinem Freund zum Geburtstag».", "Meinem Freund wird zum Geburtstag gratuliert.", "Gratulieren regge il dativo. L'agente può essere omesso."],
+  ["l43-thanks", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Die Schüler danken der Lehrerin».", "Der Lehrerin wird von den Schülern gedankt.", "Der Lehrerin resta al dativo."],
+  ["l43-follow", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Die Fans folgen der Band».", "Der Band wird von den Fans gefolgt.", "Folgen regge il dativo. Anche al passivo il verbo è al singolare."],
+  ["l43-contradict", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Der Anwalt widerspricht dem Zeugen».", "Dem Zeugen wird vom Anwalt widersprochen.", "Widersprechen regge il dativo. Zeuge è un nome maschile debole."],
+  ["l43-forgive", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Die Mutter verzeiht dem Kind».", "Dem Kind wird von der Mutter verziehen.", "Verzeihen regge il dativo. Il participio è verziehen."],
+  ["l43-listen", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Das Publikum hört dem Redner aufmerksam zu».", "Dem Redner wird vom Publikum aufmerksam zugehört.", "Zuhören regge il dativo. Nel participio il prefisso zu- si unisce al verbo."],
+  ["l43-advise", "TRASFORMA AL PASSIVO · PERFEKT", "Trasforma «Der Arzt hat den Patienten zu mehr Sport geraten». Considera den Patienten plurale.", "Den Patienten ist vom Arzt zu mehr Sport geraten worden.", "Jemandem zu etwas raten regge il dativo. Nel Perfekt passivo si usa ist + Partizip II + worden."],
+  ["l43-applaud", "TRASFORMA AL PASSIVO · PRÄTERITUM", "Trasforma «Die Nachbarn applaudierten den Musikern laut».", "Den Musikern wurde von den Nachbarn laut applaudiert.", "Applaudieren regge il dativo. Wurde mantiene il tempo passato."],
+  ["l43-dismiss", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Das Unternehmen kündigt dem Angestellten fristlos».", "Dem Angestellten wird vom Unternehmen fristlos gekündigt.", "Einem Angestellten kündigen significa licenziare un dipendente. Per un contratto si può usare l'accusativo."],
+  ["l43-agree", "TRASFORMA AL PASSIVO · PERFEKT", "Trasforma «Die Bürger haben dem neuen Gesetz zugestimmt».", "Dem neuen Gesetz ist von den Bürgern zugestimmt worden.", "Zustimmen regge il dativo. Il participio è zugestimmt."],
+  ["l43-obey", "TRASFORMA AL PASSIVO · PRÄTERITUM", "Trasforma «Die Soldaten gehorchten dem General sofort».", "Dem General wurde von den Soldaten sofort gehorcht.", "Gehorchen regge il dativo. Senza soggetto al nominativo si usa wurde al singolare."],
+  ["l43-believe", "TRASFORMA AL PASSIVO · DUE COMPLEMENTI", "Trasforma «Die Journalisten glauben dem Politiker kein Wort».", "Dem Politiker wird von den Journalisten kein Wort geglaubt.", "Dem Politiker resta al dativo. Kein Wort passa da accusativo a nominativo, anche se la forma non cambia."],
+  ["l43-harm", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Der Rauch schadet der Lunge».", "Der Lunge wird durch den Rauch geschadet.", "Schaden regge il dativo. Durch den Rauch indica la causa."],
+  ["l43-modal", "PASSIV CON MODALE", "Traduci «Devo essere operato».", "Ich muss operiert werden.", "Il modale si coniuga e operiert werden è l'infinito passivo."],
+  ["l43-modal-past", "PASSIV CON MODALE · PRÄTERITUM", "Trasforma «Der Arzt musste den Verletzten operieren» al passivo.", "Der Verletzte musste operiert werden.", "Il modale musste resta al Präteritum."],
+  ["l43-newspaper", "PASSIV · PRÄTERITUM E PERFEKT", "Come trasformi «Man liest die Zeitung» al passivo al Präteritum e al Perfekt?", "Die Zeitung wurde gelesen. / Die Zeitung ist gelesen worden.", "Nel Perfekt del Vorgangspassiv si usa worden."],
+  ["l43-call", "PASSIV CON MODALE · PRÄTERITUM", "Trasforma «Man konnte den Anruf nicht weiterleiten» al passivo.", "Der Anruf konnte nicht weitergeleitet werden.", "Con il modale al Präteritum, il passivo resta all'infinito."],
+  ["l43-aspirin", "PASSIV · DOMANDA AL PERFEKT", "Come chiedi «Quando è stata scoperta l'aspirina?» usando il passivo al Perfekt?", "Wann ist Aspirin entdeckt worden?", "La domanda inizia con wann, seguito dal verbo coniugato."],
+  ["l43-potatoes", "PASSIV · PLURALE", "Trasforma «In Deutschland isst man viele Kartoffeln» al passivo.", "In Deutschland werden viele Kartoffeln gegessen.", "Viele Kartoffeln diventa il soggetto plurale. Per questo si usa werden."],
+  ["l43-drink", "PASSIV · IMPERSONALE", "Trasforma «In Norddeutschland und in Bayern trinkt man viel Bier» al passivo.", "In Norddeutschland und in Bayern wird viel Bier getrunken.", "Man scompare. Viel Bier è il soggetto al nominativo, qui singolare."],
+  ["l43-distrust", "TRASFORMA AL PASSIVO · DATIV", "Trasforma «Die Opposition misstraut dem Minister».", "Dem Minister wird von der Opposition misstraut.", "Misstrauen regge il dativo e ha il participio misstraut."]
 ]);
